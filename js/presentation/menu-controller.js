@@ -241,12 +241,20 @@ export function startMenuController({ authService, settingsStore, audio }) {
   };
 
   // Settings bindings
-  $('opt-volume').value = Math.round(settings.volume * 100);
+  const volSlider = $('opt-volume');
+  const syncVolumeTrack = (pct) => {
+    volSlider.style.setProperty('--vol', `${Math.max(0, Math.min(100, pct))}%`);
+  };
+  const initVolPct = Math.round(settings.volume * 100);
+  volSlider.value = initVolPct;
+  syncVolumeTrack(initVolPct);
   $('opt-sfx').checked = !!settings.sfx;
   $('version-text').textContent = `v${VERSION}`;
 
-  $('opt-volume').oninput = (e) => {
-    settings.volume = Number(e.target.value) / 100;
+  volSlider.oninput = (e) => {
+    const pct = Number(e.target.value);
+    syncVolumeTrack(pct);
+    settings.volume = pct / 100;
     audio.setSettings(settings);
     settingsStore.save(settings);
   };
