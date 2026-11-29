@@ -7,8 +7,8 @@ import { createFirebaseSessionGateway } from '../infrastructure/firebase-session
 import { createLocalSettingsStore } from '../infrastructure/settings-store.js?v=1';
 import { createWebAudioAdapter } from '../infrastructure/web-audio.js?v=3';
 import { fitStage } from '../presentation/layout.js?v=9';
-import { Play, setAnimationsFrozen } from '../presentation/play.js?v=33';
-import { TutorialGuide } from '../presentation/tutorial.js?v=22';
+import { Play, setAnimationsFrozen } from '../presentation/play.js?v=34';
+import { TutorialGuide } from '../presentation/tutorial.js?v=23';
 
 const $ = (id) => document.getElementById(id);
 

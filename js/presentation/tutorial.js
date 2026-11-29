@@ -1,123 +1,61 @@
-// Step-by-step guided English tutorial for first-time players.
-// Walks through every interactive UI element one by one with a yellow glow highlight:
-//   - Passenger dialogue box (#speech-bubble) and response buttons (#choices, #btn-hint)
-//   - Tariff (#tab-taripa, #panel-taripa) & Translation (#tab-salita, #panel-salita) icons/drawers
-//   - Hints counter (#hud-hint-top: HINTS: x3) and yellow ? hint button (#btn-hint)
-//   - BAYAD / SUKLI display (#payment-box) and SUKLIAN / SAKTO NA buttons (#pay-actions)
-//   - Interactive Money Tray (#tray-box: clickable bills & coins) + UNDO and CLEAR buttons (#tray-tools)
-//   - Hearts (#hud-lives), patience timer bar (#timer-bar-wrap), and bottom route progress bar (#bottom-route-bar)
+// Condensed 7-step guided English tutorial with Back/Next navigation.
+// Covers every interactive UI element with yellow glow highlights:
+//   1. Passenger dialogue box (#speech-bubble)
+//   2. Top-left Taripa (Fare Matrix) & Salita ng Tsuper (Translations) icons (#side-tabs)
+//   3. Fare response choices, yellow "?" hint button & HINTS: x3 counter (#choices, #hud-hint-top)
+//   4. BAYAD / SUKLI display & SUKLIAN / SAKTO NA action buttons (#payment-box, #pay-actions)
+//   5. Hearts (lives), green→yellow→red Timer Bar & Bottom Route Progress Bar (#status-above-tray, #bottom-route-bar)
+//   6. Interactive Money Tray (clickable bills & coins + UNDO / CLEAR) (#tray-box)
+//   7. Press SUKLIAN to give change & start driving (#btn-suklian)
 
 const $ = (id) => document.getElementById(id);
 
 const STEPS = [
   {
     targets: ['speech-bubble'],
-    title: 'Step 1 of 16: Passenger Dialogue Box',
-    text: 'Welcome, Tsuper! Passengers speak in Filipino inside this speech bubble on the right. They tell you how many are riding, their stop, and may ask "Magkano po?" (How much is the fare?). This passenger asks: "Magkano po papuntang Jollibee?"',
+    title: 'Step 1 of 7: Passenger Dialogue',
+    text: 'Welcome, Tsuper! Passengers speak in Filipino here—saying how many are riding, their stop, and either asking "Magkano po?" (How much?) or paying "Bayad po!". Right now, this passenger asks: "Magkano po papuntang Jollibee?"',
     btn: 'Next →',
   },
   {
-    targets: ['tab-taripa'],
-    title: 'Step 2 of 16: Tariff Icon (Taripa)',
-    text: 'Look at the top-left of your windshield. Click the Taripa (Fare Matrix) icon to check how much the fare is from your current stop to each destination.',
-    waitEvent: 'drawer',
-    check: (panel) => panel === 'taripa',
-    alreadyMet: (play) => play.panel === 'taripa',
-  },
-  {
-    targets: ['panel-taripa'],
-    title: 'Step 3 of 16: Reading the Dynamic Fare Matrix',
-    text: 'The highlighted yellow row is your current stop (Terminal). From Terminal to Jollibee, the fare is ₱10.00 for 1 passenger (multiply the fare if 2 or more passengers ride together!). Click Next to continue.',
+    targets: ['side-tabs'],
+    title: 'Step 2 of 7: Taripa & Salita ng Tsuper',
+    text: 'Click the top-left icons anytime: Taripa (left) opens the Fare Matrix—Terminal to Jollibee is ₱10 (multiply for 2+ riders)—and Salita ng Tsuper (right) translates Filipino number words like "Diyes" (₱10) and "Bente" (₱20).',
     btn: 'Next →',
-    avoidDrawer: true,
-    onEnter: (play) => { if (play.panel !== 'taripa') play.setDrawer('taripa', false); },
-    onNext: (play) => play.setDrawer(null, false),
+    onLeave: (play) => { if (play.panel) play.setDrawer(null, false); },
   },
   {
-    targets: ['tab-salita'],
-    title: 'Step 4 of 16: Translation Icon (Salita ng Tsuper)',
-    text: 'Next to the Taripa icon is Salita ng Tsuper (Translations). Click it now to open your Filipino commuter number-word dictionary!',
-    waitEvent: 'drawer',
-    check: (panel) => panel === 'salita',
-    alreadyMet: (play) => play.panel === 'salita',
-  },
-  {
-    targets: ['panel-salita'],
-    title: 'Step 5 of 16: Commuter Lingo Dictionary',
-    text: 'Passengers shout payments and fares using Filipino words like "Diyes" (₱10), "Bente" (₱20), and "Singkwenta" (₱50). You can open this dictionary anytime! Click Next to close it.',
-    btn: 'Next →',
-    avoidDrawer: true,
-    onEnter: (play) => { if (play.panel !== 'salita') play.setDrawer('salita', false); },
-    onNext: (play) => play.setDrawer(null, false),
-  },
-  {
-    targets: ['hud-hint-top', 'btn-hint'],
-    title: 'Step 6 of 16: Hints Counter (HINTS: x3) & ? Button',
-    text: 'Check "HINTS: x3" in the top-right bar and the yellow "?" button beside the fare choices. Clicking "?" translates the choices into peso numbers (₱20 / ₱10) for 5 seconds and uses 1 hint.',
-    btn: 'Next →',
-  },
-  {
-    targets: ['choices'],
-    title: 'Step 7 of 16: Passenger Response Buttons',
-    text: 'Now answer the passenger\'s "Magkano po?" question! Since the fare from Terminal to Jollibee is ₱10, click "DIYES" (or click "?" first to peek at the peso numbers).',
+    targets: ['choices', 'hud-hint-top'],
+    title: 'Step 3 of 7: Answer Fare & Use Hints',
+    text: 'Pick the Filipino word for ₱10 ("DIYES") below the bubble! Need help? Click the yellow "?" button (your HINTS: x3 counter is next to MENU) to reveal exact peso numbers for 5 seconds.',
     waitEvent: 'answer',
     check: () => true,
     alreadyMet: (play) => play.run?.phase === 'paying',
   },
   {
-    targets: ['payment-box'],
-    title: 'Step 8 of 16: BAYAD & SUKLI Display (Top Right)',
-    text: 'Now the passenger pays "Bente" (₱20)! At the top-right, BAYAD shows how much the passenger paid (20) and SUKLI shows the change you have counted out so far (0). ₱20 paid − ₱10 fare = ₱10 change needed!',
+    targets: ['payment-box', 'pay-actions'],
+    title: 'Step 4 of 7: BAYAD / SUKLI & Action Buttons',
+    text: 'Now the passenger pays "Bente" (₱20)! BAYAD shows 20 and SUKLI shows your change (₱20 − ₱10 = ₱10 needed). Press green SUKLIAN to hand over change, or gray SAKTO NA when payment is exact (₱0 change).',
     btn: 'Next →',
   },
   {
-    targets: ['pay-actions'],
-    title: 'Step 9 of 16: SUKLIAN & SAKTO NA Buttons',
-    text: 'Below the display are two action buttons: press green SUKLIAN after counting change into SUKLI, or press gray SAKTO NA when a passenger pays the exact fare and needs 0 change.',
-    btn: 'Next →',
-  },
-  {
-    targets: ['tray-box'],
-    title: 'Step 10 of 16: Interactive Money Tray (Bills & Coins)',
-    text: 'IMPORTANT: The wooden money tray at the bottom-right is interactive — NOT background decor! Every bill (₱50, ₱100 in the top slot) and coin (₱1, ₱5, ₱10, ₱20 in the bottom row) is a clickable button used to count out change.',
-    btn: 'Next →',
-  },
-  {
-    targets: ['tray-tools'],
-    title: 'Step 11 of 16: UNDO & CLEAR Buttons',
-    text: 'Inside the bottom-right corner of the money tray are UNDO and CLEAR. Click UNDO to remove the last bill or coin you added, or CLEAR to reset your SUKLI back to 0.',
-    btn: 'Next →',
-  },
-  {
-    targets: ['hud-lives'],
-    title: 'Step 12 of 16: Hearts (Your Lives)',
-    text: 'Above the money tray are your red Hearts (lives). Giving the wrong change costs 1 heart in Normal and Endless modes (in Tutorial practice mode, your hearts are completely safe!).',
-    btn: 'Next →',
-  },
-  {
-    targets: ['timer-bar-wrap'],
-    title: 'Step 13 of 16: Change-Giving Timer Bar',
-    text: 'Directly under your hearts is the green Timer Bar. During levels, it slowly ticks down (Green → Yellow → Red) while the passenger waits for change. Give change before time runs out to protect your hearts!',
-    btn: 'Next →',
-  },
-  {
-    targets: ['bottom-route-bar'],
-    title: 'Step 14 of 16: Bottom Route Progress Bar',
-    text: 'At the bottom of the screen, your mini jeepney moves along the Route Progress Bar from Terminal toward each stop (Jollibee, Palengke, etc.). Keep at least 1 heart until the final stop to win the level!',
+    targets: ['status-above-tray', 'bottom-route-bar'],
+    title: 'Step 5 of 7: Hearts, Timer & Route Bar',
+    text: 'Above the money tray are your Hearts (lives) and green Timer Bar (Green → Yellow → Red). At the bottom, your mini jeepney tracks your Route to each stop. Wrong change or timeouts cost 1 heart—but hearts are safe in Tutorial!',
     btn: 'Next →',
   },
   {
     targets: ['tray-box'],
-    title: 'Step 15 of 16: Count Out ₱10 Change in the Money Tray',
-    text: 'Your turn! Click the coins inside the Money Tray to count out ₱10 of change (for example, click one ₱10 coin or two ₱5 coins) until SUKLI shows 10. Use UNDO or CLEAR if you go over!',
+    title: 'Step 6 of 7: Interactive Money Tray, UNDO & CLEAR',
+    text: 'The money tray is interactive—NOT background decor! Click bills (₱50, ₱100) or coins (₱1–₱20) to add change, and use UNDO / CLEAR on its right if you go over. Click ₱10 in coins now until SUKLI shows 10!',
     waitEvent: 'change',
     check: (total) => total === 1000,
     alreadyMet: (play) => play.run?.givenTotal === 1000,
   },
   {
     targets: ['btn-suklian'],
-    title: 'Step 16 of 16: Press SUKLIAN to Give Change!',
-    text: 'Great job — SUKLI shows 10 (₱10)! Now click the green SUKLIAN button to hand the change to your passenger and start driving toward Jollibee!',
+    title: 'Step 7 of 7: Press SUKLIAN to Drive!',
+    text: '₱10 change is ready! Click the green SUKLIAN button to hand over the change and start driving toward Jollibee. Keep practicing with upcoming passengers until you reach Palengke!',
     waitEvent: 'submit',
     check: (res) => res && res.correct,
   },
@@ -135,6 +73,8 @@ export class TutorialGuide {
 
   start() {
     $('tutorial-bar').hidden = false;
+    const prevBtn = $('tut-prev');
+    if (prevBtn) prevBtn.onclick = () => this.prev();
     $('tut-next').onclick = () => this.next();
     $('tut-skip').onclick = () => {
       this.stop();
@@ -161,10 +101,10 @@ export class TutorialGuide {
     this.highlighted = [];
   }
 
-  showStep(i) {
+  showStep(i, { fromBack = false } = {}) {
     this.clearHighlight();
-    this.idx = i;
-    const step = STEPS[i];
+    this.idx = Math.max(0, i);
+    const step = STEPS[this.idx];
     if (!step) {
       this.stop();
       return;
@@ -172,9 +112,10 @@ export class TutorialGuide {
 
     if (step.onEnter) step.onEnter(this.play);
 
-    // If the player already completed this interactive condition earlier, advance smoothly
-    if (step.alreadyMet && step.alreadyMet(this.play)) {
-      this.showStep(i + 1);
+    const metAlready = !!(step.alreadyMet && step.alreadyMet(this.play));
+    // Auto-advance only when moving forward; allow Back navigation to review completed steps freely
+    if (metAlready && !fromBack) {
+      this.showStep(this.idx + 1);
       return;
     }
 
@@ -194,17 +135,31 @@ export class TutorialGuide {
 
     $('tut-title').textContent = step.title;
     $('tut-text').textContent = step.text;
+
+    const prevBtn = $('tut-prev');
+    if (prevBtn) {
+      prevBtn.hidden = this.idx <= 0;
+    }
+
     const nextBtn = $('tut-next');
-    if (step.btn) {
+    if (step.btn || metAlready) {
       nextBtn.hidden = false;
-      nextBtn.textContent = step.btn;
+      nextBtn.textContent = step.btn || 'Next →';
     } else {
       nextBtn.hidden = true;
     }
   }
 
+  prev() {
+    if (this.idx <= 0) return;
+    const step = STEPS[this.idx];
+    if (step?.onLeave) step.onLeave(this.play);
+    this.showStep(this.idx - 1, { fromBack: true });
+  }
+
   next() {
     const step = STEPS[this.idx];
+    if (step?.onLeave) step.onLeave(this.play);
     if (step?.onNext) step.onNext(this.play);
     this.showStep(this.idx + 1);
   }
@@ -220,9 +175,9 @@ export class TutorialGuide {
       this.showStep(this.idx + 1);
       return;
     }
-    // If the player already answered the fare question on Step 6, jump straight to Step 8
-    if (ev === 'answer' && this.idx < 7) {
-      this.showStep(7);
+    // If the player answered the fare question early (on Step 1 or 2), jump smoothly to Step 4
+    if (ev === 'answer' && this.idx < 3) {
+      this.showStep(3);
     }
   }
 }

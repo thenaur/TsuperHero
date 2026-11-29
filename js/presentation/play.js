@@ -668,16 +668,16 @@ export class Play {
     const coinsWrap = $('tray-coins');
     billsWrap.replaceChildren();
     coinsWrap.replaceChildren();
+    coinsWrap.classList.toggle('has-centavo', !!stage.centavos);
     for (const d of DENOMS) {
       if (d.centavo && !stage.centavos) continue;
-      const children = d.centavo ? [el('span', { class: 'money-tag', text: d.label })] : [];
       const pesoTip = formatPeso(d.value);
       const b = el('button', {
         class: `money ${d.kind} ${d.id}`,
         type: 'button',
         'aria-label': pesoTip,
         dataset: { value: d.value, tooltip: pesoTip },
-      }, children);
+      });
       (d.kind === 'bill' ? billsWrap : coinsWrap).append(b);
     }
 
