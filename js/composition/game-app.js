@@ -8,7 +8,7 @@ import { createLocalSettingsStore } from '../infrastructure/settings-store.js?v=
 import { createWebAudioAdapter } from '../infrastructure/web-audio.js?v=4';
 import { SFX_TRACKS } from '../presentation/assets.js?v=3';
 import { fitStage } from '../presentation/layout.js?v=9';
-import { Play, setAnimationsFrozen } from '../presentation/play.js?v=35';
+import { Play, setAnimationsFrozen } from '../presentation/play.js?v=36';
 import { TutorialGuide } from '../presentation/tutorial.js?v=24';
 
 const $ = (id) => document.getElementById(id);

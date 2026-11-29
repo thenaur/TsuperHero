@@ -192,6 +192,7 @@ export class Play {
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => {
         if (!this.ended && this.panel) this.fitDrawerContent();
+        if (!this.ended && this.run.phase === 'question') this.fitChoiceButtons();
       });
     }
 
@@ -934,6 +935,25 @@ export class Play {
     $('feedback').hidden = true;
   }
 
+  fitChoiceButtons() {
+    const wrap = $('choices');
+    if (!wrap || wrap.hidden) return;
+    for (const btn of wrap.querySelectorAll('.choice')) {
+      const label = btn.textContent || '';
+      let size = label.includes(' ') || label.length > 9 ? 11.5 : 14;
+      btn.style.fontSize = `${size}px`;
+      btn.style.letterSpacing = size <= 10 ? '-0.5px' : '';
+      while (
+        (btn.scrollWidth > btn.clientWidth + 1 || btn.scrollHeight > 44) &&
+        size > 8
+      ) {
+        size = Math.round((size - 0.5) * 10) / 10;
+        btn.style.fontSize = `${size}px`;
+        btn.style.letterSpacing = size <= 10 ? '-0.5px' : '';
+      }
+    }
+  }
+
   // ---------- speech bubble stepped pixel pop-in + automatic font fitting ----------
   showBubbleText(text, note = '', forcePop = false, noteClass = '') {
     const bubble = $('speech-bubble');
@@ -1028,6 +1048,7 @@ export class Play {
           btns[i].dataset.value = v;
           btns[i].textContent = this.hintOn ? `₱${v}` : pesoWord(v).toUpperCase();
         });
+        this.fitChoiceButtons();
         $('btn-hint').disabled = this.hintOn || run.hintsLeft <= 0;
       }
 
