@@ -5,9 +5,9 @@ import { Emitter } from '../application/emitter.js?v=1';
 import { createProgressService } from '../application/progress-service.js?v=1';
 import { createFirebaseSessionGateway } from '../infrastructure/firebase-session-gateway.js?v=1';
 import { createLocalSettingsStore } from '../infrastructure/settings-store.js?v=1';
-import { createWebAudioAdapter } from '../infrastructure/web-audio.js?v=1';
+import { createWebAudioAdapter } from '../infrastructure/web-audio.js?v=3';
 import { fitStage } from '../presentation/layout.js?v=9';
-import { Play, setAnimationsFrozen } from '../presentation/play.js?v=32';
+import { Play, setAnimationsFrozen } from '../presentation/play.js?v=33';
 import { TutorialGuide } from '../presentation/tutorial.js?v=22';
 
 const $ = (id) => document.getElementById(id);
@@ -21,7 +21,9 @@ let currentGuide = null;
 const settings = settingsStore.load();
 audio.setSettings(settings);
 
-window.addEventListener('pointerdown', () => audio.unlock(), { once: true });
+const unlockAudio = () => audio.unlock();
+window.addEventListener('pointerdown', unlockAudio, { once: true });
+window.addEventListener('keydown', unlockAudio, { once: true });
 window.addEventListener('resize', fitStage);
 fitStage();
 

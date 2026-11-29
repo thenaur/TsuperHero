@@ -16,8 +16,9 @@ import {
   DEFAULT_ROAD_LOOP_SRC,
   DEFAULT_INTERIOR_SRC,
   STOP_BACKGROUNDS,
+  BGM_TRACKS,
   getCustomAssets,
-} from './assets.js?v=1';
+} from './assets.js?v=2';
 
 const $ = (id) => document.getElementById(id);
 const FADE_MS = 500;
@@ -90,10 +91,12 @@ export class Play {
     this.bus = bus;
     this.onEnd = onEnd;
     this.profile = profile || null;
+    this.audio = audio || null;
     this.sfx = (name) => audio?.sfx?.(name);
     this.run = createRun(stage, { rng });
     this.roadLoopSrc = DEFAULT_ROAD_LOOP_SRC;
     this.stopBackgrounds = STOP_BACKGROUNDS;
+    this.bgmSrc = BGM_TRACKS.gameplay;
     this.timers = new Set();
     this.ac = new AbortController();
     this.ended = false;
@@ -153,13 +156,17 @@ export class Play {
       }
     }
 
-    // 3. Jeep Interior: swap overlay cutout when available & adjust #side-tabs clearance
+    // 3. Jeep Interior: swap overlay cutout when available, adjust #side-tabs clearance, & pick matching BGM
     const interiorEl = $('jeep-interior');
     const sideTabs = $('side-tabs');
     const interiorItem = findCustomItem('interior', eq.interior);
+    const interiorAssets = interiorItem && isItemUnlocked(profile, interiorItem)
+      ? getCustomAssets(interiorItem.id)
+      : null;
+    this.bgmSrc = interiorAssets?.bgm || BGM_TRACKS.gameplay;
+
     if (interiorEl) {
-      const interiorAssets = interiorItem ? getCustomAssets(interiorItem.id) : null;
-      if (interiorItem && isItemUnlocked(profile, interiorItem) && interiorAssets?.interiorImg) {
+      if (interiorAssets?.interiorImg) {
         interiorEl.src = interiorAssets.interiorImg;
         if (sideTabs && interiorAssets.sideTabsTop) {
           sideTabs.style.top = `${interiorAssets.sideTabsTop}px`;
@@ -180,6 +187,7 @@ export class Play {
     this.setRoadMoving(true);
     this.updateRouteBarVisual(0);
     setAnimationsFrozen(false);
+    this.audio?.playBgm?.(this.bgmSrc);
 
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => {

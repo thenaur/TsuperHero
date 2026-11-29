@@ -3,6 +3,7 @@
 // Zero direct Firebase, Firestore, localStorage, or WebAudio imports.
 import { VERSION } from '../domain/data.js?v=29';
 import { fitStage } from './layout.js?v=9';
+import { BGM_TRACKS } from './assets.js?v=2';
 import { createCustomizeUI } from './customize.js?v=6';
 
 const $ = (id) => document.getElementById(id);
@@ -18,8 +19,11 @@ export function startMenuController({ authService, settingsStore, audio }) {
   let diffIndex = 0; // 0 = Easy, 1 = Medium, 2 = Hard
   const settings = settingsStore.load();
   audio.setSettings(settings);
+  audio.playBgm?.(BGM_TRACKS.menu);
 
-  window.addEventListener('pointerdown', () => audio.unlock(), { once: true });
+  const unlockAudio = () => audio.unlock();
+  window.addEventListener('pointerdown', unlockAudio, { once: true });
+  window.addEventListener('keydown', unlockAudio, { once: true });
   window.addEventListener('resize', fitStage);
   fitStage();
 

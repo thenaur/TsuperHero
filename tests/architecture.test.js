@@ -10,6 +10,7 @@ import { CUSTOM } from '../js/domain/data.js';
 import {
   CUSTOM_ASSETS,
   STOP_BACKGROUNDS,
+  BGM_TRACKS,
   CUSTOM_PREVIEW_NORMAL,
   LOCK_ICON_SRC,
   DEFAULT_ROAD_LOOP_SRC,
@@ -146,6 +147,7 @@ test('Presentation asset catalog covers every customization item and all referen
   assertFileExistsExactCase(DEFAULT_ROAD_LOOP_SRC);
   assertFileExistsExactCase(DEFAULT_INTERIOR_SRC);
   for (const src of Object.values(STOP_BACKGROUNDS)) assertFileExistsExactCase(src);
+  for (const src of Object.values(BGM_TRACKS)) assertFileExistsExactCase(src);
 
   for (const item of Object.values(CUSTOM).flat()) {
     const a = CUSTOM_ASSETS[item.id];
@@ -153,7 +155,10 @@ test('Presentation asset catalog covers every customization item and all referen
     assertFileExistsExactCase(a.icon);
     assertFileExistsExactCase(a.preview);
     if (item.category === 'decor') assertFileExistsExactCase(a.decorImg);
-    if (item.category === 'interior') assertFileExistsExactCase(a.interiorImg);
+    if (item.category === 'interior') {
+      assertFileExistsExactCase(a.interiorImg);
+      if (a.bgm) assertFileExistsExactCase(a.bgm);
+    }
     if (item.category === 'scenery') {
       assertFileExistsExactCase(a.roadGif);
       for (const stopSrc of Object.values(a.stopBackgrounds)) assertFileExistsExactCase(stopSrc);
