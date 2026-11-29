@@ -628,7 +628,7 @@ html, body {
 #choices {
   width: 100%;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: 8px;
   margin-top: 8px;
 }
@@ -638,15 +638,24 @@ html, body {
 }
 
 .choice {
-  flex: 1;
-  height: 36px;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 10px;
   border: none;
   background: url("../assets/graybutton.png") no-repeat center center / 100% 100%;
   image-rendering: pixelated;
   font-family: 'Silkscreen', 'Press Start 2P', monospace;
   font-size: 14px;
+  line-height: 1.15;
   color: #111;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .choice:hover {
@@ -674,6 +683,7 @@ html, body {
   width: 34px;
   height: 40px;
   flex-shrink: 0;
+  align-self: center;
   border: none;
   background: transparent;
   cursor: pointer;
