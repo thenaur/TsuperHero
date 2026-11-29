@@ -3,8 +3,8 @@
 // Zero direct Firebase, Firestore, localStorage, or WebAudio imports.
 import { VERSION } from '../domain/data.js?v=29';
 import { fitStage } from './layout.js?v=9';
-import { BGM_TRACKS } from './assets.js?v=2';
-import { createCustomizeUI } from './customize.js?v=6';
+import { BGM_TRACKS } from './assets.js?v=3';
+import { createCustomizeUI } from './customize.js?v=7';
 
 const $ = (id) => document.getElementById(id);
 const SECTIONS = ['sec-startup', 'sec-login', 'sec-signup', 'sec-mainmenu', 'sec-gamemode', 'sec-customize'];
@@ -74,8 +74,8 @@ export function startMenuController({ authService, settingsStore, audio }) {
     }
   }
 
-  function showSection(sectionId) {
-    audio.sfx('tap');
+  function showSection(sectionId, silent = false) {
+    if (!silent) audio.sfx('tap');
     showToast('');
     for (const id of SECTIONS) {
       $(id).hidden = id !== sectionId;
@@ -144,7 +144,8 @@ export function startMenuController({ authService, settingsStore, audio }) {
     showToast('Logging in...', true, 0);
     try {
       session = await authService.logIn(nick, pin);
-      showSection('sec-mainmenu');
+      audio.sfx('correct');
+      showSection('sec-mainmenu', true);
       if (session?.admin) {
         showToast('Admin Test Mode active — all levels & cosmetics unlocked!', true, 4000);
       }
@@ -174,7 +175,8 @@ export function startMenuController({ authService, settingsStore, audio }) {
     showToast('Creating account...', true, 0);
     try {
       session = await authService.signUp(nick, pin1);
-      showSection('sec-mainmenu');
+      audio.sfx('correct');
+      showSection('sec-mainmenu', true);
     } catch (err) {
       audio.sfx('wrong');
       showToast(err.code === 'app/invalid-input' ? err.message : authService.friendlyError(err));
@@ -214,9 +216,9 @@ export function startMenuController({ authService, settingsStore, audio }) {
   };
 
   $('btn-mode-normal').onclick = () => {
-    audio.sfx('tap');
+    audio.sfx('stop');
     const stageId = LEVEL_STAGES[selectedLevel] || 'tutorial';
-    location.href = `./game.html?stage=${stageId}`;
+    setTimeout(() => { location.href = `./game.html?stage=${stageId}`; }, 240);
   };
 
   $('btn-diff-select').onclick = () => {
@@ -233,9 +235,9 @@ export function startMenuController({ authService, settingsStore, audio }) {
       showToast('Complete all 3 levels in Normal Mode to unlock Endless Mode!');
       return;
     }
-    audio.sfx('tap');
+    audio.sfx('stop');
     const dKey = DIFF_KEYS[diffIndex];
-    location.href = `./game.html?stage=endless-${dKey}`;
+    setTimeout(() => { location.href = `./game.html?stage=endless-${dKey}`; }, 240);
   };
 
   // Settings bindings

@@ -74,9 +74,18 @@ export class TutorialGuide {
   start() {
     $('tutorial-bar').hidden = false;
     const prevBtn = $('tut-prev');
-    if (prevBtn) prevBtn.onclick = () => this.prev();
-    $('tut-next').onclick = () => this.next();
+    if (prevBtn) {
+      prevBtn.onclick = () => {
+        this.play?.sfx?.('tap');
+        this.prev();
+      };
+    }
+    $('tut-next').onclick = () => {
+      this.play?.sfx?.('tap');
+      this.next();
+    };
     $('tut-skip').onclick = () => {
+      this.play?.sfx?.('tap');
       this.stop();
       this.onSkip?.();
     };
