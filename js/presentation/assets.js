@@ -6,6 +6,13 @@ export const DEFAULT_INTERIOR_SRC = '../assets/JeepInterior.png';
 export const CUSTOM_PREVIEW_NORMAL = '../assets/customization/NormalPreview.png';
 export const LOCK_ICON_SRC = '../assets/Lock.png';
 
+export const BGM_TRACKS = {
+  menu: '../assets/audio/bgm/TsuperHeroTheme.mp3',
+  gameplay: '../assets/audio/bgm/GameplayBGM.mp3',
+  christmas: '../assets/audio/bgm/ChristmasBGM.mp3',
+  newyear: '../assets/audio/bgm/NewYearBGM.mp3',
+};
+
 export const STOP_BACKGROUNDS = {
   Jollibee: '../assets/resto.png',
   Palengke: '../assets/palengke.png',
@@ -41,12 +48,14 @@ export const CUSTOM_ASSETS = {
     icon: '../assets/customization/interior/IconChristmas.png',
     preview: '../assets/customization/interior/ChristmasPreview.png',
     interiorImg: '../assets/customization/interior/JeepInteriorChristmas.png',
+    bgm: BGM_TRACKS.christmas,
     sideTabsTop: 78,
   },
   'interior-newyear': {
     icon: '../assets/customization/interior/IconNewYear.png',
     preview: '../assets/customization/interior/NewYearPreview.png',
     interiorImg: '../assets/customization/interior/JeepInteriorNewYear.png',
+    bgm: BGM_TRACKS.newyear,
     sideTabsTop: 78,
   },
   'scenery-morning': {

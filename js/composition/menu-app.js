@@ -4,8 +4,8 @@ import { createAuthService } from '../application/auth-service.js?v=1';
 import { createFirebaseProfileRepo } from '../infrastructure/firebase-profile-repo.js?v=1';
 import { createFirebaseAuthGateway } from '../infrastructure/firebase-auth-gateway.js?v=1';
 import { createLocalSettingsStore } from '../infrastructure/settings-store.js?v=1';
-import { createWebAudioAdapter } from '../infrastructure/web-audio.js?v=1';
-import { startMenuController } from '../presentation/menu-controller.js?v=1';
+import { createWebAudioAdapter } from '../infrastructure/web-audio.js?v=3';
+import { startMenuController } from '../presentation/menu-controller.js?v=2';
 
 const profileRepo = createFirebaseProfileRepo();
 const authGateway = createFirebaseAuthGateway();
