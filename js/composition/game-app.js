@@ -158,12 +158,20 @@ for (const b of document.querySelectorAll('[data-start-stage]')) {
   };
 }
 
-$('set-volume').value = Math.round(settings.volume * 100);
+const volSlider = $('set-volume');
+const syncVolumeTrack = (pct) => {
+  volSlider.style.setProperty('--vol', `${Math.max(0, Math.min(100, pct))}%`);
+};
+const initVolPct = Math.round(settings.volume * 100);
+volSlider.value = initVolPct;
+syncVolumeTrack(initVolPct);
 $('set-sfx').checked = !!settings.sfx;
 $('version-label').textContent = `v${VERSION}`;
 
-$('set-volume').oninput = (e) => {
-  settings.volume = Number(e.target.value) / 100;
+volSlider.oninput = (e) => {
+  const pct = Number(e.target.value);
+  syncVolumeTrack(pct);
+  settings.volume = pct / 100;
   audio.setSettings(settings);
   settingsStore.save(settings);
 };
