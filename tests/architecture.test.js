@@ -11,6 +11,7 @@ import {
   CUSTOM_ASSETS,
   STOP_BACKGROUNDS,
   BGM_TRACKS,
+  SFX_TRACKS,
   CUSTOM_PREVIEW_NORMAL,
   LOCK_ICON_SRC,
   DEFAULT_ROAD_LOOP_SRC,
@@ -148,6 +149,7 @@ test('Presentation asset catalog covers every customization item and all referen
   assertFileExistsExactCase(DEFAULT_INTERIOR_SRC);
   for (const src of Object.values(STOP_BACKGROUNDS)) assertFileExistsExactCase(src);
   for (const src of Object.values(BGM_TRACKS)) assertFileExistsExactCase(src);
+  for (const src of Object.values(SFX_TRACKS)) assertFileExistsExactCase(src);
 
   for (const item of Object.values(CUSTOM).flat()) {
     const a = CUSTOM_ASSETS[item.id];

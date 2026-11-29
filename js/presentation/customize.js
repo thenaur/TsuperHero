@@ -12,7 +12,7 @@ import {
   findCustomItem,
   equipCustomization,
 } from '../domain/progress-rules.js?v=29';
-import { CUSTOM_PREVIEW_NORMAL, LOCK_ICON_SRC, getCustomAssets } from './assets.js?v=1';
+import { CUSTOM_PREVIEW_NORMAL, LOCK_ICON_SRC, getCustomAssets } from './assets.js?v=3';
 
 const $ = (id) => document.getElementById(id);
 const TIER_SHORT = { easy: 'EASY', medium: 'MED', hard: 'HARD' };
@@ -185,7 +185,7 @@ export function createCustomizeUI({ getSession, onProfileUpdated, onBack, showTo
           return;
         }
 
-        playSfx('tap');
+        playSfx(nextId ? 'equip' : 'tap');
         await onProfileUpdated?.(res.profile);
         render();
       };

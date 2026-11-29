@@ -4,10 +4,17 @@ let S = { volume: 0.8, sfx: true };
 
 // Looping BGM state (cozy relative gain so BGM never drowns out SFX)
 const BGM_GAIN = 0.45;
+const SFX_GAIN = 0.85;
 let bgmEl = null;
 let bgmSrc = null;
 let bgmPausedByCaller = false;
 let gestureHooked = false;
+
+// Preloaded SFX maps (Web Audio decoded buffers for zero-latency overlap + HTML5 Audio fallback)
+const sfxSrcMap = new Map();
+const sfxBuffers = new Map();
+const sfxPending = new Set();
+const sfxElements = new Map();
 
 function targetBgmVolume() {
   const v = Number(S.volume);
@@ -73,10 +80,43 @@ export function setSettings(settings) {
   }
 }
 
+function decodeSfxBuffer(name, src) {
+  if (!ctx || sfxBuffers.has(name) || sfxPending.has(name) || typeof fetch !== 'function') return;
+  sfxPending.add(name);
+  fetch(src)
+    .then((res) => (res.ok ? res.arrayBuffer() : null))
+    .then((buf) => (buf && ctx ? ctx.decodeAudioData(buf) : null))
+    .then((decoded) => {
+      if (decoded) sfxBuffers.set(name, decoded);
+    })
+    .catch(() => { /* fall back to HTML5 Audio / oscillator */ })
+    .finally(() => {
+      sfxPending.delete(name);
+    });
+}
+
+export function registerSfx(map = {}) {
+  for (const [name, src] of Object.entries(map || {})) {
+    if (!src) continue;
+    sfxSrcMap.set(name, src);
+    if (typeof Audio !== 'undefined' && !sfxElements.has(name)) {
+      try {
+        const el = new Audio(src);
+        el.preload = 'auto';
+        sfxElements.set(name, el);
+      } catch { /* ignore */ }
+    }
+    if (ctx) decodeSfxBuffer(name, src);
+  }
+}
+
 export function unlock() {
   try {
     if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
     if (ctx.state === 'suspended') ctx.resume();
+    for (const [name, src] of sfxSrcMap.entries()) {
+      decodeSfxBuffer(name, src);
+    }
   } catch { /* audio not supported */ }
   tryPlayBgm();
 }
@@ -144,19 +184,57 @@ function tone(freq, start, dur, type = 'square', gain = 0.12) {
   o.stop(t + dur + 0.02);
 }
 
-const SOUNDS = {
+const FALLBACK_SOUNDS = {
   tap: () => tone(660, 0, 0.06),
   coin: () => { tone(988, 0, 0.07); tone(1319, 0.06, 0.12); },
+  bill: () => tone(480, 0, 0.08, 'triangle', 0.1),
+  hint: () => tone(784, 0, 0.12, 'sine', 0.12),
   correct: () => { tone(523, 0, 0.1); tone(659, 0.1, 0.1); tone(784, 0.2, 0.18); },
-  wrong: () => { tone(220, 0, 0.18, 'sawtooth'); tone(165, 0.17, 0.25, 'sawtooth'); },
-  stop: () => tone(440, 0, 0.12, 'triangle'),
+  wrong: () => { tone(300, 0, 0.14, 'triangle'); tone(220, 0.14, 0.2, 'triangle'); },
+  equip: () => { tone(523, 0, 0.07); tone(784, 0.06, 0.07); tone(1046, 0.12, 0.14); },
+  stop: () => { tone(440, 0, 0.1, 'triangle'); tone(440, 0.14, 0.14, 'triangle'); },
+  win: () => { tone(523, 0, 0.1); tone(659, 0.1, 0.1); tone(784, 0.2, 0.1); tone(1046, 0.3, 0.28); },
+  gameover: () => { tone(392, 0, 0.16, 'triangle'); tone(349, 0.16, 0.16, 'triangle'); tone(294, 0.32, 0.26, 'triangle'); },
 };
 
 export function sfx(name) {
-  if (!ctx || !S.sfx || S.volume <= 0) return;
-  try { SOUNDS[name]?.(); } catch { /* ignore */ }
+  const vol = Number(S.volume);
+  if (!S.sfx || !Number.isFinite(vol) || vol <= 0) return;
+
+  // 1. Prefer decoded Web Audio buffer for crisp, zero-latency overlapping SFX
+  const buffer = sfxBuffers.get(name);
+  if (ctx && buffer) {
+    try {
+      if (ctx.state === 'suspended') ctx.resume();
+      const source = ctx.createBufferSource();
+      const gain = ctx.createGain();
+      source.buffer = buffer;
+      gain.gain.value = Math.max(0, Math.min(1, vol * SFX_GAIN));
+      source.connect(gain).connect(ctx.destination);
+      source.start(0);
+      return;
+    } catch { /* fall through */ }
+  }
+
+  // 2. HTML5 Audio element clone fallback (works before decode completes or on file://)
+  const src = sfxSrcMap.get(name);
+  if (src && typeof Audio !== 'undefined') {
+    try {
+      const base = sfxElements.get(name);
+      const el = base ? base.cloneNode() : new Audio(src);
+      el.volume = Math.max(0, Math.min(1, vol * SFX_GAIN));
+      const p = el.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+      return;
+    } catch { /* fall through */ }
+  }
+
+  // 3. Lightweight Web Audio oscillator fallback
+  if (!ctx) return;
+  try { FALLBACK_SOUNDS[name]?.(); } catch { /* ignore */ }
 }
 
-export function createWebAudioAdapter() {
-  return { unlock, setSettings, sfx, playBgm, pauseBgm, resumeBgm, stopBgm };
+export function createWebAudioAdapter(sfxMap) {
+  if (sfxMap) registerSfx(sfxMap);
+  return { unlock, setSettings, registerSfx, sfx, playBgm, pauseBgm, resumeBgm, stopBgm };
 }
