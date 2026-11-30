@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TsuperHero</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/menu.css?v=7">
-  <link rel="stylesheet" href="../css/customize.css?v=6">
+  <link rel="stylesheet" href="../css/menu.css?v=14">
+  <link rel="stylesheet" href="../css/customize.css?v=9">
 </head>
 <body>
   <div id="stage">
@@ -136,10 +136,34 @@
       </div>
     </div>
 
+    <!-- Dedicated Fullscreen Icon Button (Top Right) -->
+    <button id="btn-fullscreen" type="button" title="Enter Full Screen" aria-label="Enter Full Screen" aria-pressed="false">
+      <svg class="icon-fs-enter" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="1" y="1" width="5" height="2" fill="currentColor"/>
+        <rect x="1" y="1" width="2" height="5" fill="currentColor"/>
+        <rect x="10" y="1" width="5" height="2" fill="currentColor"/>
+        <rect x="13" y="1" width="2" height="5" fill="currentColor"/>
+        <rect x="1" y="13" width="5" height="2" fill="currentColor"/>
+        <rect x="1" y="10" width="2" height="5" fill="currentColor"/>
+        <rect x="10" y="13" width="5" height="2" fill="currentColor"/>
+        <rect x="13" y="10" width="2" height="5" fill="currentColor"/>
+      </svg>
+      <svg class="icon-fs-exit" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="1" y="4" width="5" height="2" fill="currentColor"/>
+        <rect x="4" y="1" width="2" height="5" fill="currentColor"/>
+        <rect x="10" y="4" width="5" height="2" fill="currentColor"/>
+        <rect x="10" y="1" width="2" height="5" fill="currentColor"/>
+        <rect x="1" y="10" width="5" height="2" fill="currentColor"/>
+        <rect x="4" y="10" width="2" height="5" fill="currentColor"/>
+        <rect x="10" y="10" width="5" height="2" fill="currentColor"/>
+        <rect x="10" y="10" width="2" height="5" fill="currentColor"/>
+      </svg>
+    </button>
+
     <!-- Status / Error Message Banner -->
     <div id="status-toast" hidden></div>
   </div>
 
-  <script type="module" src="../js/composition/menu-app.js?v=5"></script>
+  <script type="module" src="../js/composition/menu-app.js?v=9"></script>
 </body>
 </html>

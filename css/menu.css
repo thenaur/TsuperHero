@@ -13,14 +13,13 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: url("../assets/MainMenuScreen1.gif") no-repeat center center / 100% 100%;
+  background-color: #4a4c53;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%234a4c53'/%3E%3Cg fill='%235c5f67'%3E%3Crect x='1' y='0' width='1' height='1'/%3E%3Crect x='9' y='0' width='1' height='1'/%3E%3Crect x='14' y='1' width='1' height='1'/%3E%3Crect x='4' y='2' width='1' height='1'/%3E%3Crect x='11' y='2' width='1' height='1'/%3E%3Crect x='15' y='3' width='1' height='1'/%3E%3Crect x='0' y='4' width='1' height='1'/%3E%3Crect x='7' y='4' width='1' height='1'/%3E%3Crect x='13' y='5' width='1' height='1'/%3E%3Crect x='3' y='6' width='1' height='1'/%3E%3Crect x='10' y='6' width='1' height='1'/%3E%3Crect x='15' y='7' width='1' height='1'/%3E%3Crect x='5' y='8' width='1' height='1'/%3E%3Crect x='12' y='8' width='1' height='1'/%3E%3Crect x='1' y='10' width='1' height='1'/%3E%3Crect x='8' y='10' width='1' height='1'/%3E%3Crect x='14' y='11' width='1' height='1'/%3E%3Crect x='4' y='12' width='1' height='1'/%3E%3Crect x='11' y='12' width='1' height='1'/%3E%3Crect x='0' y='13' width='1' height='1'/%3E%3Crect x='6' y='14' width='1' height='1'/%3E%3Crect x='13' y='14' width='1' height='1'/%3E%3Crect x='2' y='15' width='1' height='1'/%3E%3Crect x='9' y='15' width='1' height='1'/%3E%3C/g%3E%3Cg fill='%236d7078'%3E%3Crect x='15' y='0' width='1' height='1'/%3E%3Crect x='6' y='1' width='1' height='1'/%3E%3Crect x='11' y='4' width='1' height='1'/%3E%3Crect x='2' y='5' width='1' height='1'/%3E%3Crect x='8' y='7' width='1' height='1'/%3E%3Crect x='0' y='9' width='1' height='1'/%3E%3Crect x='13' y='10' width='1' height='1'/%3E%3Crect x='3' y='11' width='1' height='1'/%3E%3Crect x='5' y='13' width='1' height='1'/%3E%3Crect x='12' y='15' width='1' height='1'/%3E%3C/g%3E%3Cg fill='%233e4047'%3E%3Crect x='3' y='0' width='1' height='1'/%3E%3Crect x='12' y='0' width='1' height='1'/%3E%3Crect x='0' y='1' width='1' height='1'/%3E%3Crect x='8' y='2' width='1' height='1'/%3E%3Crect x='15' y='2' width='1' height='1'/%3E%3Crect x='2' y='3' width='1' height='1'/%3E%3Crect x='6' y='3' width='1' height='1'/%3E%3Crect x='10' y='4' width='1' height='1'/%3E%3Crect x='14' y='4' width='1' height='1'/%3E%3Crect x='4' y='5' width='1' height='1'/%3E%3Crect x='9' y='5' width='1' height='1'/%3E%3Crect x='1' y='7' width='1' height='1'/%3E%3Crect x='6' y='7' width='1' height='1'/%3E%3Crect x='12' y='7' width='1' height='1'/%3E%3Crect x='0' y='8' width='1' height='1'/%3E%3Crect x='9' y='8' width='1' height='1'/%3E%3Crect x='14' y='9' width='1' height='1'/%3E%3Crect x='3' y='10' width='1' height='1'/%3E%3Crect x='7' y='11' width='1' height='1'/%3E%3Crect x='11' y='11' width='1' height='1'/%3E%3Crect x='15' y='12' width='1' height='1'/%3E%3Crect x='2' y='13' width='1' height='1'/%3E%3Crect x='8' y='13' width='1' height='1'/%3E%3Crect x='13' y='13' width='1' height='1'/%3E%3Crect x='10' y='14' width='1' height='1'/%3E%3Crect x='5' y='15' width='1' height='1'/%3E%3C/g%3E%3Cg fill='%2333353b'%3E%3Crect x='5' y='0' width='1' height='1'/%3E%3Crect x='11' y='1' width='1' height='1'/%3E%3Crect x='1' y='3' width='1' height='1'/%3E%3Crect x='13' y='3' width='1' height='1'/%3E%3Crect x='5' y='6' width='1' height='1'/%3E%3Crect x='14' y='6' width='1' height='1'/%3E%3Crect x='2' y='8' width='1' height='1'/%3E%3Crect x='10' y='9' width='1' height='1'/%3E%3Crect x='0' y='11' width='1' height='1'/%3E%3Crect x='6' y='12' width='1' height='1'/%3E%3Crect x='12' y='12' width='1' height='1'/%3E%3Crect x='4' y='14' width='1' height='1'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+  background-repeat: repeat;
   font-family: 'Silkscreen', 'Press Start 2P', 'Courier New', monospace;
   color: #111;
   image-rendering: pixelated;
-}
-
-body.bg-gamemode {
-  background-image: url("../assets/ChooseGamemodeScreen1.gif");
 }
 
 #stage {
@@ -30,9 +29,18 @@ body.bg-gamemode {
   width: 1280px;
   height: 720px;
   transform-origin: 0 0;
-  background: transparent;
+  background: #141016 url("../assets/MainMenuScreen1.gif") no-repeat center center / 100% 100%;
+  box-shadow:
+    0 0 0 4px #000,
+    0 0 0 8px #c98a55,
+    0 0 0 12px #000,
+    0 18px 44px rgba(0, 0, 0, 0.5);
   image-rendering: pixelated;
   overflow: hidden;
+}
+
+body.bg-gamemode #stage {
+  background-image: url("../assets/ChooseGamemodeScreen1.gif");
 }
 
 .section-view {
@@ -329,6 +337,81 @@ body.bg-gamemode {
 }
 
 #btn-diff-select[hidden] {
+  display: none !important;
+}
+
+/* ---- Dedicated Fullscreen Icon Button (Top Right) ---- */
+#btn-fullscreen {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 44px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #111;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 26;
+  outline: none;
+}
+
+#btn-fullscreen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-style: solid;
+  border-width: 10px 14px;
+  border-image-source: url("../assets/BareButton.png");
+  border-image-slice: 50 70 50 70 fill;
+  border-image-repeat: stretch;
+  image-rendering: pixelated;
+  filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.45));
+  z-index: -1;
+  pointer-events: none;
+}
+
+#btn-fullscreen:hover::before,
+#btn-fullscreen:focus-visible::before {
+  filter:
+    drop-shadow(0 0 2px #fff1d0)
+    drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.45))
+    brightness(1.08);
+}
+
+#btn-fullscreen:active::before {
+  border-image-source: url("../assets/BareButtonPressed.png");
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.45)) brightness(0.92);
+}
+
+#btn-fullscreen:active svg {
+  transform: translateY(2px);
+}
+
+#btn-fullscreen svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+#btn-fullscreen .icon-fs-exit {
+  display: none;
+}
+
+#btn-fullscreen.is-fullscreen .icon-fs-enter {
+  display: none;
+}
+
+#btn-fullscreen.is-fullscreen .icon-fs-exit {
+  display: block;
+}
+
+#btn-fullscreen[hidden] {
   display: none !important;
 }
 

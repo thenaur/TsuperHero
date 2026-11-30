@@ -96,7 +96,7 @@ Read this file carefully before making any changes to **TsuperHero**. Every rule
 ---
 
 ## 6. Locked-In Visual, UI & Language Standards
-- **Virtual Stage & Scaling:** Fixed `1280×720` `#stage` stretched edge-to-edge (`scale(scaleX, scaleY)`) via `js/game/layout.js` (no black side bars). Always keep `image-rendering: pixelated;`.
+- **Virtual Stage & Scaling:** Fixed `1280×720` `#stage` scaled uniformly (`Math.min(vw / 1280, vh / 720)`) and centered (`translate(offsetX, offsetY) scale(scale)`) via `js/presentation/layout.js` over a dark framed backdrop so pixel proportions never stretch or compress across different screen/window sizes. Always keep `image-rendering: pixelated;`.
 - **Fonts:** `'Silkscreen', 'Press Start 2P', monospace`.
 - **Language Policy:**
   - All **UI chrome, tutorial instructions, Taripa headers, modals, and feedback toasts** MUST be in **English**.
