@@ -4,7 +4,6 @@
 //     loadSession(): Promise<{ uid: string | null, profile: object, error?: Error | null }>,
 //     saveProfile(uid: string, profile: object): Promise<void>,
 //   }
-// Zero Firebase, zero DOM, zero localStorage imports.
 import { defaultProfile } from '../domain/profile.js?v=1';
 import {
   applyTutorialDone,

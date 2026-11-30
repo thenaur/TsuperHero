@@ -4,15 +4,75 @@ export const STAGE_H = 720;
 let scaleX = 1;
 let scaleY = 1;
 
+function getViewportSize() {
+  const vv = window.visualViewport;
+  const typingInInput = document.activeElement?.tagName === 'INPUT';
+  const vw = vv?.width || window.innerWidth;
+  // Avoid crushing the stage when mobile soft keyboard opens while typing in Login/Sign-Up
+  const vh = typingInInput ? window.innerHeight : (vv?.height || window.innerHeight);
+  return { vw, vh };
+}
+
 export function fitStage() {
   const stage = document.getElementById('stage');
   if (!stage) return;
-  const scale = Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H) || 1;
+  const { vw, vh } = getViewportSize();
+  const scale = Math.min(vw / STAGE_W, vh / STAGE_H) || 1;
   scaleX = scale;
   scaleY = scale;
-  const offsetX = Math.floor((window.innerWidth - STAGE_W * scale) / 2);
-  const offsetY = Math.floor((window.innerHeight - STAGE_H * scale) / 2);
+  const offsetX = Math.floor((vw - STAGE_W * scale) / 2);
+  const offsetY = Math.floor((vh - STAGE_H * scale) / 2);
   stage.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+}
+
+/** Binds window, orientation, and visualViewport resize events to keep the stage centered on mobile. */
+export function bindViewportResize(onResize) {
+  const handler = () => {
+    fitStage();
+    onResize?.();
+  };
+  window.addEventListener('resize', handler);
+  window.addEventListener('orientationchange', handler);
+  window.visualViewport?.addEventListener('resize', handler);
+  handler();
+  return handler;
+}
+
+/** Shows a landscape prompt overlay on touch mobile devices held in portrait orientation. */
+export function setupRotateOverlay({ overlayId = 'rotate-overlay', dismissId = 'rotate-dismiss', onToggle } = {}) {
+  const overlay = document.getElementById(overlayId);
+  if (!overlay) return () => {};
+
+  let dismissedForPortrait = false;
+  let lastShown = false;
+
+  const isMobilePortrait = () => {
+    const coarse = window.matchMedia?.('(pointer: coarse)')?.matches;
+    const { vw, vh } = getViewportSize();
+    return Boolean(coarse && vh > vw && vw <= 900);
+  };
+
+  const sync = () => {
+    const portrait = isMobilePortrait();
+    if (!portrait) dismissedForPortrait = false;
+    const shouldShow = portrait && !dismissedForPortrait;
+    overlay.hidden = !shouldShow;
+    if (shouldShow !== lastShown) {
+      lastShown = shouldShow;
+      onToggle?.(shouldShow);
+    }
+  };
+
+  const dismissBtn = document.getElementById(dismissId);
+  if (dismissBtn) {
+    dismissBtn.addEventListener('click', () => {
+      dismissedForPortrait = true;
+      sync();
+    });
+  }
+
+  sync();
+  return sync;
 }
 
 /** Element position in stage coordinates (unscaled). */
@@ -60,7 +120,10 @@ export function setupFullscreenButton(btnId = 'btn-fullscreen') {
       exit?.call(document)?.catch?.(() => {});
     } else {
       const enter = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
-      enter?.call(docEl)?.catch?.(() => {});
+      const p = enter?.call(docEl);
+      if (p && typeof p.then === 'function') {
+        p.then(() => screen.orientation?.lock?.('landscape')?.catch?.(() => {})).catch(() => {});
+      }
     }
   });
 

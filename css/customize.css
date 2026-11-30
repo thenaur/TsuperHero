@@ -1,11 +1,3 @@
-/* =====================================================================
-   TsuperHero – Customization Screen (1280x720 scaled virtual stage)
-   Left side: BACK button, brown preview frame (NormalPreview / item preview),
-   and left-aligned "IN-GAME SCREEN" label container.
-   Right side: Gas.png cabinet with "CUSTOMIZATION", Endless HIGHEST SCORE LCD,
-   DECOR / INTERIOR / SCENERY tab buttons, and 2-top + 1-bottom-center item grid.
-   ===================================================================== */
-
 body.bg-customize #stage {
   background-color: #36363a;
   background-image:
@@ -112,31 +104,25 @@ body.bg-customize #btn-fullscreen svg {
 #custom-preview-decor.decor-dice {
   width: 11.25%;
   height: 37.92%;
-  clip-path: polygon(
-    evenodd,
-    0 0, 100% 0, 100% 100%, 0 100%, 0 0,
-    0 8.871%, 100% 8.871%, 100% 48.387%, 0 48.387%, 0 8.871%
-  );
+  clip-path: polygon(evenodd,
+      0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      0 8.871%, 100% 8.871%, 100% 48.387%, 0 48.387%, 0 8.871%);
 }
 
 #custom-preview-decor.decor-freshener {
   width: 8.75%;
   height: 41.59%;
-  clip-path: polygon(
-    evenodd,
-    0 0, 100% 0, 100% 100%, 0 100%, 0 0,
-    0 8.088%, 100% 8.088%, 100% 44.118%, 0 44.118%, 0 8.088%
-  );
+  clip-path: polygon(evenodd,
+      0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      0 8.088%, 100% 8.088%, 100% 44.118%, 0 44.118%, 0 8.088%);
 }
 
 #custom-preview-decor.decor-lily {
   width: 10%;
   height: 41.59%;
-  clip-path: polygon(
-    evenodd,
-    0 0, 100% 0, 100% 100%, 0 100%, 0 0,
-    0 8.088%, 100% 8.088%, 100% 44.118%, 0 44.118%, 0 8.088%
-  );
+  clip-path: polygon(evenodd,
+      0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      0 8.088%, 100% 8.088%, 100% 44.118%, 0 44.118%, 0 8.088%);
 }
 
 #custom-preview-interior {
@@ -382,6 +368,10 @@ body.bg-customize #btn-fullscreen svg {
   flex-direction: column;
   align-items: stretch;
   cursor: pointer;
+}
+
+.custom-card.is-locked {
+  cursor: not-allowed;
 }
 
 /* 3rd item centered cleanly on the bottom row */

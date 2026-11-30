@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>TsuperHero – Gameplay</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/game.css?v=36">
+  <link rel="icon" type="image/png" href="../assets/TsuperHeroIcon.png">
+  <link rel="apple-touch-icon" href="../assets/TsuperHeroIcon.png">
+  <link rel="stylesheet" href="../css/game.css?v=37">
 </head>
 <body>
   <div id="stage">
@@ -268,6 +269,19 @@
     </div>
   </div>
 
-  <script type="module" src="../js/composition/game-app.js?v=10"></script>
+  <!-- Mobile Portrait Rotate-to-Landscape Prompt -->
+  <div id="rotate-overlay" role="dialog" aria-modal="true" aria-label="Rotate device to landscape" hidden>
+    <div class="rotate-card">
+      <svg class="rotate-icon" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="6" y="2" width="12" height="20" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="11" y="18" width="2" height="2" fill="currentColor"/>
+      </svg>
+      <div class="rotate-title">ROTATE YOUR DEVICE</div>
+      <p class="rotate-desc">Turn your phone to landscape mode to drive and count sukli comfortably.</p>
+      <button id="rotate-dismiss" class="rotate-btn" type="button">CONTINUE ANYWAY</button>
+    </div>
+  </div>
+
+  <script type="module" src="../js/composition/game-app.js?v=11"></script>
 </body>
 </html>

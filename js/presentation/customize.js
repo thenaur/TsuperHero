@@ -15,7 +15,7 @@ import {
 import { CUSTOM_PREVIEW_NORMAL, LOCK_ICON_SRC, getCustomAssets } from './assets.js?v=3';
 
 const $ = (id) => document.getElementById(id);
-const TIER_SHORT = { easy: 'EASY', medium: 'MED', hard: 'HARD' };
+const TIER_SHORT = { easy: 'EASY', medium: 'MEDIUM', hard: 'HARD' };
 const TIER_FULL = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
 
 function formatLockMessage(item, lock) {
@@ -142,7 +142,7 @@ export function createCustomizeUI({ getSession, onProfileUpdated, onBack, showTo
       const icon = document.createElement('img');
       icon.className = 'custom-item-icon';
       icon.src = unlocked ? (assets.icon || LOCK_ICON_SRC) : LOCK_ICON_SRC;
-      icon.alt = unlocked ? item.name : `Locked (${item.minScore.toLocaleString()} in Endless ${diffFull})`;
+      icon.alt = unlocked ? item.name : 'Locked';
       box.append(icon);
 
       const btn = document.createElement('button');
@@ -150,8 +150,8 @@ export function createCustomizeUI({ getSession, onProfileUpdated, onBack, showTo
       btn.className = 'custom-equip-btn';
       if (!unlocked) {
         btn.classList.add('state-locked');
+        btn.disabled = true;
         btn.textContent = `${item.minScore.toLocaleString()} ${diffShort}`;
-        btn.title = formatLockMessage(item, lock);
       } else if (equipped) {
         btn.classList.add('state-unequip');
         btn.textContent = 'UNEQUIP';
@@ -162,35 +162,26 @@ export function createCustomizeUI({ getSession, onProfileUpdated, onBack, showTo
         btn.title = `Equip ${item.name}`;
       }
 
-      const handleClick = async () => {
-        const p = currentProfile();
-        if (!p) {
-          playSfx('wrong');
-          showToast?.('Log in first to save your customizations!');
-          return;
-        }
-        const curLock = getItemLockState(p, item);
-        if (!curLock.unlocked) {
-          playSfx('wrong');
-          showToast?.(formatLockMessage(item, curLock));
-          return;
-        }
+      if (unlocked) {
+        card.onclick = async () => {
+          const p = currentProfile();
+          if (!p) {
+            playSfx('wrong');
+            showToast?.('Log in first to save your customizations!');
+            return;
+          }
+          if (!getItemLockState(p, item).unlocked) return;
 
-        const isCurrentlyEquipped = p.equipped?.[activeCategory] === item.id;
-        const nextId = isCurrentlyEquipped ? null : item.id;
-        const res = equipCustomization(p, activeCategory, nextId);
-        if (res.locked) {
-          playSfx('wrong');
-          showToast?.(formatLockMessage(item, res));
-          return;
-        }
+          const isCurrentlyEquipped = p.equipped?.[activeCategory] === item.id;
+          const nextId = isCurrentlyEquipped ? null : item.id;
+          const res = equipCustomization(p, activeCategory, nextId);
+          if (res.locked) return;
 
-        playSfx(nextId ? 'equip' : 'tap');
-        await onProfileUpdated?.(res.profile);
-        render();
-      };
-
-      card.onclick = handleClick;
+          playSfx(nextId ? 'equip' : 'tap');
+          await onProfileUpdated?.(res.profile);
+          render();
+        };
+      }
       card.append(box, btn);
       grid.append(card);
     }

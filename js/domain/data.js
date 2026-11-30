@@ -1,9 +1,7 @@
-// =====================================================================
 // Domain Layer: Pure TsuperHero game data & domain catalog.
 // Contains ONLY domain concepts: routes, fare matrices, vocabulary,
 // stage rules, scoring, and customization unlock metadata.
 // All UI asset paths & layout offsets live in js/presentation/assets.js.
-// =====================================================================
 
 export const VERSION = '0.2.0-dev';
 
