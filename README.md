@@ -34,7 +34,7 @@ Handling money, counting change, and understanding spoken Filipino number words 
   * Interactive **Taripa** (fare matrix) with the current boarding stop highlighted.
   * **Salita ng Tsuper** translation drawer and optional **`?` Hints** for *"Magkano po?"* fare questions.
   * Pixel-art money tray with **`UNDO`**, **`CLEAR`**, **`SUKLIAN`**, and **`SAKTO NA`** controls powered by an exact integer-centavo engine (zero floating-point rounding errors).
-* **Jeepney Customization & Rewards:** Earn stars (`1★` at `1,000`, `2★` at `2,500`, `3★` at `5,000`) in Endless Mode to unlock **Decor**, **Jeep Interior**, and **Scenery** categories, then unlock individual items by reaching Easy, Medium, and Hard high-score milestones—with live layered previews.
+* **Jeepney Customization & Rewards:** Obtain high scores in Endless Mode to unlock **Decor**, **Jeep Interior**, and **Scenery** categories, then unlock individual items by reaching Easy, Medium, and Hard high-score milestones—with live layered previews.
 * **Kid-Friendly Accounts & Offline Support:** Simple Nickname + 4-Digit PIN sign-in powered by Firebase Authentication and Cloud Firestore, with automatic `localStorage` fallback when offline.
 * **Responsive & Mobile-Friendly:** Uniform `16:9` pixel-art framing with a fullscreen toggle and a mobile rotate-to-landscape prompt.
 
