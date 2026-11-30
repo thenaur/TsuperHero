@@ -953,7 +953,8 @@ html, body {
   height: 54px;
 }
 .money.c025 {
-  background-image: url("../assets/Centavo.png");
+  order: -1;
+  background-image: url("../assets/Centavo.png?v=2");
   width: 38px;
   height: 38px;
 }
