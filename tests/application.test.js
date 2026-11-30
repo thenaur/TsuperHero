@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { defaultProfile } from '../js/domain/profile.js';
 import { createProgressService } from '../js/application/progress-service.js';
-import { createAuthService, ADMIN_TEST_CODE, validateCredentials, friendlyAuthError } from '../js/application/auth-service.js';
+import { createAuthService, sha256Hex, validateCredentials, friendlyAuthError } from '../js/application/auth-service.js';
 
 function createFakeRepo() {
   const store = new Map();
@@ -101,14 +101,23 @@ test('AuthService validates credentials and delegates I/O to injected AuthGatewa
     onSessionRestored() {},
   };
 
-  const authService = createAuthService({ authGateway: gateway, profileRepo: repo });
+  assert.equal(
+    sha256Hex('abc'),
+    'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'
+  );
+
+  const authService = createAuthService({
+    authGateway: gateway,
+    profileRepo: repo,
+    adminCodeHash: sha256Hex('qa-test-secret'),
+  });
   await assert.rejects(() => authService.signUp('x', '1234'), (err) => err.code === 'app/invalid-input');
 
   const signed = await authService.signUp('juan', '1234');
   assert.equal(signed.uid, 'uid-juan');
   assert.equal(repo.store.has('uid-juan'), true);
 
-  const admin = await authService.logIn(ADMIN_TEST_CODE, '');
+  const admin = await authService.logIn('qa-test-secret', '');
   assert.equal(adminCalled, true);
   assert.equal(admin.profile.unlocked.length, 9);
 

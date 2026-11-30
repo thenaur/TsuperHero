@@ -12,7 +12,7 @@ const EMAIL_DOMAIN = 'tsuperhero.app';
 const PIN_PREFIX = 'tsuper-';
 const LOCAL_ACCOUNTS_KEY = 'tsuperhero.localAccounts';
 const ACTIVE_LOCAL_UID_KEY = 'tsuperhero.activeLocalUid';
-const ADMIN_UID = 'local-admin-haljordangreenlantern';
+const ADMIN_UID = 'local-admin-qa';
 
 const toEmail = (nick) => `${nick.toLowerCase()}@${EMAIL_DOMAIN}`;
 const toPassword = (pin) => PIN_PREFIX + pin;
