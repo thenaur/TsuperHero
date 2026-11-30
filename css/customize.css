@@ -6,13 +6,34 @@
    DECOR / INTERIOR / SCENERY tab buttons, and 2-top + 1-bottom-center item grid.
    ===================================================================== */
 
-body.bg-customize {
+body.bg-customize #stage {
   background-color: #36363a;
   background-image:
     radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
     radial-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 1px);
   background-size: 6px 6px, 4px 4px;
   background-position: 0 0, 2px 2px;
+  box-shadow:
+    0 0 0 4px #000,
+    0 0 0 8px #868692,
+    0 0 0 12px #000,
+    0 18px 44px rgba(0, 0, 0, 0.48);
+}
+
+body.bg-customize #btn-fullscreen {
+  top: 6px;
+  right: 10px;
+  width: 38px;
+  height: 34px;
+}
+
+body.bg-customize #btn-fullscreen::before {
+  border-width: 8px 11px;
+}
+
+body.bg-customize #btn-fullscreen svg {
+  width: 16px;
+  height: 16px;
 }
 
 #sec-customize {

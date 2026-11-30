@@ -2,7 +2,7 @@
 // Depends ONLY on Domain/Presentation modules and injected Application services / ports.
 // Zero direct Firebase, Firestore, localStorage, or WebAudio imports.
 import { VERSION } from '../domain/data.js?v=29';
-import { fitStage } from './layout.js?v=9';
+import { fitStage, setupFullscreenButton } from './layout.js?v=11';
 import { BGM_TRACKS } from './assets.js?v=3';
 import { createCustomizeUI } from './customize.js?v=7';
 
@@ -26,6 +26,7 @@ export function startMenuController({ authService, settingsStore, audio }) {
   window.addEventListener('keydown', unlockAudio, { once: true });
   window.addEventListener('resize', fitStage);
   fitStage();
+  setupFullscreenButton();
 
   function showToast(text, ok = false, duration = 3500) {
     const t = $('status-toast');
