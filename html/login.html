@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>TsuperHero</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/menu.css?v=5">
+  <link rel="icon" type="image/png" href="../assets/TsuperHeroIcon.png">
+  <link rel="apple-touch-icon" href="../assets/TsuperHeroIcon.png">
+  <link rel="stylesheet" href="../css/menu.css?v=15">
+  <link rel="stylesheet" href="../css/customize.css?v=10">
 </head>
 <body>
   <div id="stage">
@@ -20,10 +22,10 @@
       <button id="btn-back-login" class="pixel-btn btn-back" type="button"><span>Back</span></button>
       <form id="form-login" autocomplete="off">
         <div id="login-user-wrap" class="pixel-input-wrap">
-          <input id="login-nick" class="pixel-input" type="text" placeholder="Enter Username" maxlength="12" required>
+          <input id="login-nick" class="pixel-input" type="text" placeholder="Enter Username" maxlength="32" required>
         </div>
         <div id="login-pin-wrap" class="pixel-input-wrap">
-          <input id="login-pin" class="pixel-input" type="password" inputmode="numeric" placeholder="4-Digit PIN" maxlength="4" required>
+          <input id="login-pin" class="pixel-input" type="password" inputmode="numeric" placeholder="4-Digit PIN" maxlength="4">
         </div>
         <button id="btn-login-submit" class="pixel-btn" type="submit"><span>LOG-IN</span></button>
       </form>
@@ -68,20 +70,65 @@
       <button id="btn-diff-select" class="pixel-btn" type="button" hidden><span id="lbl-difficulty">Difficulty: Easy</span></button>
     </section>
 
+    <!-- SECTION 6: Customization Screen -->
+    <section id="sec-customize" class="section-view" hidden>
+      <!-- Left side: Back button, brown preview box, and IN-GAME SCREEN label -->
+      <button id="btn-back-customize" class="pixel-btn" type="button"><span>BACK</span></button>
+
+      <div id="custom-preview-frame">
+        <div id="custom-preview-inner">
+          <img id="custom-preview-img" src="../assets/customization/NormalPreview.png" alt="Normal In-Game Preview">
+          <img id="custom-preview-decor" class="preview-layer" hidden alt="Equipped Decor Preview">
+          <img id="custom-preview-interior" class="preview-layer" hidden alt="Equipped Interior Preview">
+          <img id="custom-preview-hud" class="preview-layer" src="../assets/customization/PreviewHudOverlay.png" hidden alt="">
+        </div>
+      </div>
+
+      <div id="custom-preview-label">IN-GAME SCREEN</div>
+
+      <!-- Admin-Only Testing Bar (visible only in QA Admin mode) -->
+      <div id="custom-admin-bar" hidden>
+        <span class="admin-bar-tag">ADMIN TEST:</span>
+        <button type="button" class="admin-chip" data-test-score="0">0</button>
+        <button type="button" class="admin-chip" data-test-score="1000">1000</button>
+        <button type="button" class="admin-chip" data-test-score="2500">2500</button>
+        <button type="button" class="admin-chip" data-test-score="5000">5000</button>
+        <button type="button" class="admin-chip admin-chip-all" data-test-score="9999">ALL</button>
+      </div>
+
+      <!-- Right side: Gas.png container -->
+      <div id="custom-gas-panel">
+        <div id="custom-gas-title">CUSTOMIZATION</div>
+
+        <div id="custom-highscore-box">
+          <div id="custom-highscore-lbl">HIGHEST SCORE:</div>
+          <div id="custom-highscore-val">0</div>
+        </div>
+
+        <div id="custom-tab-bar" role="tablist" aria-label="Customization Categories">
+          <button id="tab-custom-decor" class="gas-tab-btn is-active" type="button" data-cat="decor">DECOR</button>
+          <button id="tab-custom-interior" class="gas-tab-btn" type="button" data-cat="interior">INTERIOR</button>
+          <button id="tab-custom-scenery" class="gas-tab-btn" type="button" data-cat="scenery">SCENERY</button>
+        </div>
+
+        <div id="custom-items-grid"></div>
+      </div>
+    </section>
+
     <!-- Settings Modal (from Main Menu) -->
     <div id="modal-settings" class="menu-modal" hidden>
       <div class="menu-card">
-        <h2>Settings</h2>
+        <h2>SETTINGS</h2>
         <div class="menu-row">
-          <label for="opt-volume">Volume</label>
+          <label for="opt-volume">VOLUME</label>
           <input id="opt-volume" type="range" min="0" max="100" value="80">
         </div>
         <div class="menu-row">
-          <label for="opt-sfx">Sound Effects</label>
+          <label for="opt-sfx">SOUND EFFECTS</label>
           <input id="opt-sfx" type="checkbox" checked>
         </div>
         <div class="modal-close-wrap">
-          <button id="btn-close-settings" class="pixel-btn" type="button"><span>Close</span></button>
+          <button id="btn-close-settings" class="pixel-btn" type="button"><span>CLOSE</span></button>
         </div>
         <div class="version-foot">
           <span id="player-label">Player: —</span>
@@ -90,287 +137,47 @@
       </div>
     </div>
 
-    <!-- Customize Placeholder Modal (while customization assets are being made) -->
-    <div id="modal-customize" class="menu-modal" hidden>
-      <div class="menu-card">
-        <h2>Customize</h2>
-        <p style="font-size:15px; line-height:1.5;">
-          Earn Stars in Endless Mode to unlock new Sceneries, Jeepney Interiors, and Decors!
-        </p>
-        <p id="stars-summary" style="font-size:17px; margin:14px 0;">Stars Earned: ★ 0 / 3</p>
-        <div class="modal-close-wrap">
-          <button id="btn-close-customize" class="pixel-btn" type="button"><span>Close</span></button>
-        </div>
-      </div>
-    </div>
+    <!-- Dedicated Fullscreen Icon Button (Top Right) -->
+    <button id="btn-fullscreen" type="button" title="Enter Full Screen" aria-label="Enter Full Screen" aria-pressed="false">
+      <svg class="icon-fs-enter" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="1" y="1" width="5" height="2" fill="currentColor"/>
+        <rect x="1" y="1" width="2" height="5" fill="currentColor"/>
+        <rect x="10" y="1" width="5" height="2" fill="currentColor"/>
+        <rect x="13" y="1" width="2" height="5" fill="currentColor"/>
+        <rect x="1" y="13" width="5" height="2" fill="currentColor"/>
+        <rect x="1" y="10" width="2" height="5" fill="currentColor"/>
+        <rect x="10" y="13" width="5" height="2" fill="currentColor"/>
+        <rect x="13" y="10" width="2" height="5" fill="currentColor"/>
+      </svg>
+      <svg class="icon-fs-exit" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="1" y="4" width="5" height="2" fill="currentColor"/>
+        <rect x="4" y="1" width="2" height="5" fill="currentColor"/>
+        <rect x="10" y="4" width="5" height="2" fill="currentColor"/>
+        <rect x="10" y="1" width="2" height="5" fill="currentColor"/>
+        <rect x="1" y="10" width="5" height="2" fill="currentColor"/>
+        <rect x="4" y="10" width="2" height="5" fill="currentColor"/>
+        <rect x="10" y="10" width="5" height="2" fill="currentColor"/>
+        <rect x="10" y="10" width="2" height="5" fill="currentColor"/>
+      </svg>
+    </button>
 
     <!-- Status / Error Message Banner -->
     <div id="status-toast" hidden></div>
   </div>
 
-  <script type="module">
-    import { isConfigured, auth } from "../js/firebase-config.js";
-    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { signUp, logIn, logOut, friendlyError } from "../js/auth.js";
-    import { loadProfile } from "../js/storage.js";
-    import { fitStage } from "../js/game/layout.js?v=4";
-    import { VERSION } from "../js/game/data.js";
-    import { loadSettings, saveSettings } from "../js/game/settings.js";
-    import { unlock, setSettings, sfx } from "../js/game/audio.js";
+  <!-- Mobile Portrait Rotate-to-Landscape Prompt -->
+  <div id="rotate-overlay" role="dialog" aria-modal="true" aria-label="Rotate device to landscape" hidden>
+    <div class="rotate-card">
+      <svg class="rotate-icon" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="6" y="2" width="12" height="20" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="11" y="18" width="2" height="2" fill="currentColor"/>
+      </svg>
+      <div class="rotate-title">ROTATE YOUR DEVICE</div>
+      <p class="rotate-desc">Turn your phone to landscape mode for the best jeepney driving view.</p>
+      <button id="rotate-dismiss" class="rotate-btn" type="button">CONTINUE ANYWAY</button>
+    </div>
+  </div>
 
-    const $ = (id) => document.getElementById(id);
-    const SECTIONS = ["sec-startup", "sec-login", "sec-signup", "sec-mainmenu", "sec-gamemode"];
-    const LEVEL_STAGES = ["tutorial", "level1", "level2", "level3"];
-    const DIFF_KEYS = ["easy", "medium", "hard"];
-    const DIFF_LABELS = { easy: "Easy", medium: "Medium", hard: "Hard" };
-
-    let session = null; // { uid, profile }
-    let toastTimer = null;
-    let selectedLevel = 0; // 0 = Tutorial, 1 = Level 1, 2 = Level 2, 3 = Level 3
-    let diffIndex = 0;     // 0 = Easy, 1 = Medium, 2 = Hard
-    let settings = loadSettings();
-    setSettings(settings);
-
-    window.addEventListener("pointerdown", () => unlock(), { once: true });
-    window.addEventListener("resize", fitStage);
-    fitStage();
-
-    function showToast(text, ok = false, duration = 3500) {
-      const t = $("status-toast");
-      clearTimeout(toastTimer);
-      if (!text) {
-        t.hidden = true;
-        return;
-      }
-      t.textContent = text;
-      t.className = ok ? "ok" : "";
-      t.hidden = false;
-      if (duration > 0) {
-        toastTimer = setTimeout(() => { t.hidden = true; }, duration);
-      }
-    }
-
-    // Highest Normal level (0..3) unlocked by the current player
-    function getMaxUnlockedLevel(profile) {
-      if (!profile) return 1;
-      if (!profile.tutorialDone && (profile.levelsCompleted || 0) === 0) return 0;
-      return Math.min(3, (profile.levelsCompleted || 0) + 1);
-    }
-
-    function syncGamemodeUI() {
-      const p = session?.profile;
-      const endlessUnlocked = !!(p && (p.endlessUnlocked || (p.levelsCompleted || 0) >= 3));
-
-      $("lbl-current-level").textContent = `Current Level: ${selectedLevel}`;
-      const dKey = DIFF_KEYS[diffIndex];
-      $("lbl-difficulty").textContent = `Difficulty: ${DIFF_LABELS[dKey]}`;
-
-      const endlessBtn = $("btn-mode-endless");
-      const lockIcon = $("endless-lock-icon");
-      const diffBtn = $("btn-diff-select");
-      const endlessLbl = $("lbl-endless");
-
-      if (endlessUnlocked) {
-        endlessBtn.classList.remove("is-locked");
-        endlessLbl.textContent = "Endless";
-        lockIcon.hidden = true;
-        diffBtn.hidden = false;
-      } else {
-        endlessBtn.classList.add("is-locked");
-        endlessLbl.textContent = "";
-        lockIcon.hidden = false;
-        diffBtn.hidden = true;
-      }
-    }
-
-    function enterGamemodeSection() {
-      const p = session?.profile;
-      selectedLevel = getMaxUnlockedLevel(p);
-      syncGamemodeUI();
-      showSection("sec-gamemode");
-    }
-
-    function showSection(sectionId) {
-      sfx("tap");
-      showToast("");
-      for (const id of SECTIONS) {
-        $(id).hidden = id !== sectionId;
-      }
-      // Switch body background between MainMenuScreen1.gif and ChooseGamemodeScreen1.gif
-      document.body.classList.toggle("bg-gamemode", sectionId === "sec-gamemode");
-
-      if (sectionId === "sec-mainmenu" && session?.profile) {
-        $("player-label").textContent = `Player: ${session.profile.nickname}`;
-        $("stars-summary").textContent = `Stars Earned: ★ ${session.profile.stars || 0} / 3`;
-      }
-    }
-
-    // Section 1 -> Section 2 or 3
-    $("btn-go-login").onclick = () => {
-      $("form-login").reset();
-      showSection("sec-login");
-    };
-    $("btn-go-signup").onclick = () => {
-      $("form-signup").reset();
-      showSection("sec-signup");
-    };
-
-    // Back buttons
-    $("btn-back-login").onclick = () => showSection("sec-startup");
-    $("btn-back-signup").onclick = () => showSection("sec-startup");
-    $("btn-back-gamemode").onclick = () => showSection("sec-mainmenu");
-
-    // Section 2: Log-In Submit -> Section 4 (Main Menu)
-    $("form-login").onsubmit = async (e) => {
-      e.preventDefault();
-      sfx("tap");
-      if (!isConfigured) return showToast("Add your Firebase config in js/firebase-config.js first.");
-      const nick = $("login-nick").value.trim();
-      const pin = $("login-pin").value;
-      $("btn-login-submit").disabled = true;
-      showToast("Logging in...", true, 0);
-      try {
-        session = await logIn(nick, pin);
-        showSection("sec-mainmenu");
-      } catch (err) {
-        sfx("wrong");
-        showToast(err.code === "app/invalid-input" ? err.message : friendlyError(err));
-      } finally {
-        $("btn-login-submit").disabled = false;
-      }
-    };
-
-    // Section 3: Sign-Up Submit (with Confirm PIN check) -> Section 4 (Main Menu)
-    $("form-signup").onsubmit = async (e) => {
-      e.preventDefault();
-      sfx("tap");
-      if (!isConfigured) return showToast("Add your Firebase config in js/firebase-config.js first.");
-      const nick = $("signup-nick").value.trim();
-      const pin1 = $("signup-pin1").value;
-      const pin2 = $("signup-pin2").value;
-      if (pin1 !== pin2) {
-        sfx("wrong");
-        return showToast("PINs do not match. Please check your 4-Digit PIN.");
-      }
-      $("btn-signup-submit").disabled = true;
-      showToast("Creating account...", true, 0);
-      try {
-        session = await signUp(nick, pin1);
-        showSection("sec-mainmenu");
-      } catch (err) {
-        sfx("wrong");
-        showToast(err.code === "app/invalid-input" ? err.message : friendlyError(err));
-      } finally {
-        $("btn-signup-submit").disabled = false;
-      }
-    };
-
-    // Section 4: Main Menu Actions -> Play opens Section 5 (Choose Gamemode)
-    $("btn-menu-play").onclick = () => enterGamemodeSection();
-
-    $("btn-menu-settings").onclick = () => {
-      sfx("tap");
-      $("modal-settings").hidden = false;
-    };
-    $("btn-close-settings").onclick = () => {
-      sfx("tap");
-      $("modal-settings").hidden = true;
-    };
-
-    $("btn-menu-customize").onclick = () => {
-      sfx("tap");
-      $("modal-customize").hidden = false;
-    };
-    $("btn-close-customize").onclick = () => {
-      sfx("tap");
-      $("modal-customize").hidden = true;
-    };
-
-    $("btn-menu-logout").onclick = async () => {
-      sfx("tap");
-      await logOut(session && session.profile);
-      session = null;
-      showSection("sec-startup");
-      showToast("Logged out.", true);
-    };
-
-    // Section 5: Choose Gamemode Actions
-    $("btn-level-select").onclick = () => {
-      sfx("tap");
-      const maxLvl = getMaxUnlockedLevel(session?.profile);
-      // Cycle through unlocked levels 0..maxLvl (0 = Tutorial, 1, 2, 3)
-      selectedLevel = (selectedLevel + 1) % (maxLvl + 1);
-      syncGamemodeUI();
-    };
-
-    $("btn-mode-normal").onclick = () => {
-      sfx("tap");
-      const stageId = LEVEL_STAGES[selectedLevel] || "tutorial";
-      location.href = `./game.html?stage=${stageId}`;
-    };
-
-    $("btn-diff-select").onclick = () => {
-      sfx("tap");
-      diffIndex = (diffIndex + 1) % DIFF_KEYS.length;
-      syncGamemodeUI();
-    };
-
-    $("btn-mode-endless").onclick = () => {
-      const p = session?.profile;
-      const endlessUnlocked = !!(p && (p.endlessUnlocked || (p.levelsCompleted || 0) >= 3));
-      if (!endlessUnlocked) {
-        sfx("wrong");
-        showToast("Complete all 3 levels in Normal Mode to unlock Endless Mode!");
-        return;
-      }
-      sfx("tap");
-      const dKey = DIFF_KEYS[diffIndex];
-      location.href = `./game.html?stage=endless-${dKey}`;
-    };
-
-    // Settings bindings (localStorage)
-    $("opt-volume").value = Math.round(settings.volume * 100);
-    $("opt-sfx").checked = !!settings.sfx;
-    $("version-text").textContent = `v${VERSION}`;
-
-    $("opt-volume").oninput = (e) => {
-      settings.volume = Number(e.target.value) / 100;
-      setSettings(settings);
-      saveSettings(settings);
-    };
-    $("opt-sfx").onchange = (e) => {
-      settings.sfx = e.target.checked;
-      setSettings(settings);
-      saveSettings(settings);
-      if (settings.sfx) sfx("tap");
-    };
-
-    // If returning from game.html while already logged in, jump directly to Main Menu or Gamemode
-    const urlSection = new URLSearchParams(location.search).get("section");
-    onAuthStateChanged(auth, async (user) => {
-      if (user && !session) {
-        try {
-          const nick = (user.email || "").split("@")[0] || "player";
-          const profile = await loadProfile(user.uid, nick);
-          session = { uid: user.uid, profile };
-          if (urlSection === "gamemode") enterGamemodeSection();
-          else if (urlSection === "menu") showSection("sec-mainmenu");
-        } catch (e) {
-          console.warn("Could not restore session:", e);
-        }
-      } else if (!user && !session) {
-        try {
-          const localUid = sessionStorage.getItem("tsuperhero.activeLocalUid");
-          if (localUid) {
-            const nick = localUid.replace(/^local-/, "") || "player";
-            const profile = await loadProfile(localUid, nick);
-            session = { uid: localUid, profile, offline: true };
-            if (urlSection === "gamemode") enterGamemodeSection();
-            else if (urlSection === "menu") showSection("sec-mainmenu");
-          }
-        } catch {}
-      }
-    });
-  </script>
+  <script type="module" src="../js/composition/menu-app.js?v=12"></script>
 </body>
 </html>
