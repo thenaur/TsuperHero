@@ -1,10 +1,10 @@
 // Presentation Layer: Menu, Auth, Gamemode, Settings & Customize navigation controller.
 // Depends ONLY on Domain/Presentation modules and injected Application services / ports.
 // Zero direct Firebase, Firestore, localStorage, or WebAudio imports.
-import { VERSION } from '../domain/data.js?v=29';
+import { VERSION } from '../domain/data.js?v=30';
 import { bindViewportResize, setupFullscreenButton, setupRotateOverlay } from './layout.js?v=12';
-import { BGM_TRACKS } from './assets.js?v=3';
-import { createCustomizeUI } from './customize.js?v=8';
+import { BGM_TRACKS } from './assets.js?v=4';
+import { createCustomizeUI } from './customize.js?v=9';
 
 const $ = (id) => document.getElementById(id);
 const SECTIONS = ['sec-startup', 'sec-login', 'sec-signup', 'sec-mainmenu', 'sec-gamemode', 'sec-customize'];

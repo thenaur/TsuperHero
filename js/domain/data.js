@@ -24,25 +24,25 @@ export const DENOMS = [
 ];
 
 // The 5 core destination stops (jumbled each Day in Endless Mode)
-export const ENDLESS_STOPS = ['Jollibee', 'Palengke', 'Munisipyo', 'Hospital', 'School'];
+export const ENDLESS_STOPS = ['Jollybeh', 'Palengke', 'Munisipyo', 'Hospital', 'School'];
 
 // ---- Routes and fare matrices ----
 // fares[i][k] = fare from stops[i] to stops[i + 1 + k]  (upper triangle of the taripa)
 export const ROUTES = {
   tutorial: {
-    stops: ['Terminal', 'Jollibee', 'Palengke'],
+    stops: ['Terminal', 'Jollybeh', 'Palengke'],
     fares: [[10, 15], [10]],
   },
   level1: {
-    stops: ['Terminal', 'Jollibee', 'Palengke', 'Munisipyo'],
+    stops: ['Terminal', 'Jollybeh', 'Palengke', 'Munisipyo'],
     fares: [[10, 15, 20], [10, 15], [10]],
   },
   level2: {
-    stops: ['Terminal', 'Jollibee', 'Palengke', 'Munisipyo', 'Hospital'],
+    stops: ['Terminal', 'Jollybeh', 'Palengke', 'Munisipyo', 'Hospital'],
     fares: [[10, 15, 20, 25], [10, 15, 20], [10, 15], [10]],
   },
   level3: {
-    stops: ['Terminal', 'Jollibee', 'Palengke', 'Munisipyo', 'Hospital', 'School'],
+    stops: ['Terminal', 'Jollybeh', 'Palengke', 'Munisipyo', 'Hospital', 'School'],
     fares: [[10, 12, 15, 20, 25], [10, 12, 15, 20], [10, 12, 15], [10, 12], [10]],
   },
   endlessEasy: {

@@ -10,7 +10,7 @@ import {
   applyLevelComplete,
   applyEndlessResult,
   equipCustomization,
-} from '../domain/progress-rules.js?v=29';
+} from '../domain/progress-rules.js?v=30';
 
 export function createProgressService(sessionGateway) {
   const state = {
