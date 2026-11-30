@@ -143,6 +143,7 @@ test('HTML entry points only load Composition Roots (no inline Firebase or infra
 });
 
 test('Presentation asset catalog covers every customization item and all referenced files exist with exact case', () => {
+  assertFileExistsExactCase('../assets/TsuperHeroIcon.png');
   assertFileExistsExactCase(CUSTOM_PREVIEW_NORMAL);
   assertFileExistsExactCase(LOCK_ICON_SRC);
   assertFileExistsExactCase(DEFAULT_ROAD_LOOP_SRC);

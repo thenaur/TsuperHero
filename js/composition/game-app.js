@@ -7,8 +7,8 @@ import { createFirebaseSessionGateway } from '../infrastructure/firebase-session
 import { createLocalSettingsStore } from '../infrastructure/settings-store.js?v=1';
 import { createWebAudioAdapter } from '../infrastructure/web-audio.js?v=4';
 import { SFX_TRACKS } from '../presentation/assets.js?v=3';
-import { fitStage, setupFullscreenButton } from '../presentation/layout.js?v=11';
-import { Play, setAnimationsFrozen } from '../presentation/play.js?v=36';
+import { bindViewportResize, setupFullscreenButton, setupRotateOverlay } from '../presentation/layout.js?v=12';
+import { Play, setAnimationsFrozen } from '../presentation/play.js?v=37';
 import { TutorialGuide } from '../presentation/tutorial.js?v=24';
 
 const $ = (id) => document.getElementById(id);
@@ -25,8 +25,13 @@ audio.setSettings(settings);
 const unlockAudio = () => audio.unlock();
 window.addEventListener('pointerdown', unlockAudio, { once: true });
 window.addEventListener('keydown', unlockAudio, { once: true });
-window.addEventListener('resize', fitStage);
-fitStage();
+const syncRotate = setupRotateOverlay({
+  onToggle: (blocked) => {
+    const menuOpen = !$('modal-menu')?.hidden;
+    setAnimationsFrozen(blocked || menuOpen);
+  },
+});
+bindViewportResize(syncRotate);
 setupFullscreenButton();
 
 function startStage(stageId) {

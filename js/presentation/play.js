@@ -306,7 +306,8 @@ export class Play {
 
   isMenuPaused() {
     const m = $('modal-menu');
-    return !!(m && !m.hidden);
+    const r = $('rotate-overlay');
+    return !!((m && !m.hidden) || (r && !r.hidden));
   }
 
   end() {

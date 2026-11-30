@@ -14,7 +14,6 @@
 //     loadProfile(uid, nickname): Promise<object>,
 //     saveProfile(uid, profile): Promise<void>,
 //   }
-// Zero Firebase, zero DOM, zero localStorage imports.
 import { CUSTOM } from '../domain/data.js?v=29';
 
 export const ADMIN_TEST_CODE = 'haljordangreenlantern';
@@ -106,7 +105,7 @@ export function createAuthService({ authGateway, profileRepo }) {
     if (authGateway?.onSessionRestored) {
       return authGateway.onSessionRestored(callback, profileRepo);
     }
-    return () => {};
+    return () => { };
   }
 
   return {

@@ -6,7 +6,7 @@ import { createFirebaseAuthGateway } from '../infrastructure/firebase-auth-gatew
 import { createLocalSettingsStore } from '../infrastructure/settings-store.js?v=1';
 import { createWebAudioAdapter } from '../infrastructure/web-audio.js?v=4';
 import { SFX_TRACKS } from '../presentation/assets.js?v=3';
-import { startMenuController } from '../presentation/menu-controller.js?v=8';
+import { startMenuController } from '../presentation/menu-controller.js?v=10';
 
 const profileRepo = createFirebaseProfileRepo();
 const authGateway = createFirebaseAuthGateway();
