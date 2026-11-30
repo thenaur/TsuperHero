@@ -101,7 +101,7 @@ async function handleStageEnd(summary) {
     if (earnedReward) setTimeout(() => audio.sfx('equip'), 750);
     title.textContent = 'Game Over (Endless Mode)';
     const dayText = `Reached Day ${summary.day || 1}`;
-    body.textContent = `${dayText} • Stars Earned: ★ ${res.starsAfter} / 3${res.newBest ? ' (New High Score!)' : ''}`;
+    body.textContent = `${dayText}${res.newBest ? ' (New High Score!)' : ''}`;
     stats.hidden = false;
     $('pg-score').textContent = summary.score;
     $('pg-streak').textContent = summary.bestStreak;
