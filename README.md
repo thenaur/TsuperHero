@@ -28,7 +28,7 @@ Handling money, counting change, and understanding spoken Filipino number words 
 
 * **Normal Mode (Level 0–3):**
   * **Level 0 (Guided Tutorial):** A 16-step interactive English walkthrough with spotlighted controls, unlimited patience, and zero-penalty practice.
-  * **Levels 1–3:** Progressive routes spanning up to five recognizable Philippine stops (*Jollibee, Palengke, Munisipyo, Hospital,* and *School*) with increasing group sizes, tighter timers, and progressively fewer lives (`5 → 4 → 3`).
+  * **Levels 1–3:** Progressive routes spanning up to five recognizable Philippine stops (*Jollybeh, Palengke, Munisipyo, Hospital,* and *School*) with increasing group sizes, tighter timers, and progressively fewer lives (`5 → 4 → 3`).
 * **Endless Mode & Day System:** Unlocked after completing Level 3, featuring **Easy**, **Medium**, and **Hard** difficulties (`×0.5`, `×0.75`, and `×1.0` score multipliers), a 5-lives challenge, `25¢` centavo transactions in Hard Mode, and freshly jumbled 5-stop routes each day (`Day 1`, `Day 2`, `Day 3`, ...).
 * **Authentic Commuter Mechanics:**
   * Interactive **Taripa** (fare matrix) with the current boarding stop highlighted.

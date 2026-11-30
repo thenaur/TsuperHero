@@ -14,7 +14,7 @@
 //     loadProfile(uid, nickname): Promise<object>,
 //     saveProfile(uid, profile): Promise<void>,
 //   }
-import { CUSTOM } from '../domain/data.js?v=29';
+import { CUSTOM } from '../domain/data.js?v=30';
 
 export const ADMIN_CODE_HASH = '8e1f49404eee2f5abf24ac97a82e42bd59150e3fe643ae2d17ede0bed380277d';
 export const NICKNAME_RULE = /^[A-Za-z0-9_]{3,12}$/;

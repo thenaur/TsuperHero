@@ -14,7 +14,7 @@ test('every route has a valid fare matrix', () => {
 });
 
 test('Level 1..3 have 3, 4, and 5 destination stops after Terminal', () => {
-  assert.deepEqual(ROUTES.tutorial.stops, ['Terminal', 'Jollibee', 'Palengke']);
+  assert.deepEqual(ROUTES.tutorial.stops, ['Terminal', 'Jollybeh', 'Palengke']);
   assert.equal(ROUTES.level1.stops.length - 1, 3);
   assert.equal(ROUTES.level2.stops.length - 1, 4);
   assert.equal(ROUTES.level3.stops.length - 1, 5);
@@ -276,11 +276,11 @@ test('tutorial never removes lives, retries wrong change, and supports question 
   // Correct ₱10 change on Passenger 1
   run.addMoney(1000);
   assert.equal(run.submit().correct, true);
-  // Next passenger keeps coming before Jollibee: Passenger 2 is exact ₱10 fare!
+  // Next passenger keeps coming before Jollybeh: Passenger 2 is exact ₱10 fare!
   assert.equal(run.next(), 'paying');
   assert.equal(run.current.change, 0);
   assert.equal(run.submit(true).correct, true);
-  // Progress bar reaches Jollibee -> arrive() -> Palengke leg
+  // Progress bar reaches Jollybeh -> arrive() -> Palengke leg
   run.arrive();
   assert.equal(run.stopIdx, 1);
   // Progress bar reaches Palengke -> Tutorial complete!

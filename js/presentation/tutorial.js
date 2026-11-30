@@ -14,13 +14,13 @@ const STEPS = [
   {
     targets: ['speech-bubble'],
     title: 'Step 1 of 7: Passenger Dialogue',
-    text: 'Welcome, Tsuper! Passengers speak in Filipino here—saying how many are riding, their stop, and either asking "Magkano po?" (How much?) or paying "Bayad po!". Right now, this passenger asks: "Magkano po papuntang Jollibee?"',
+    text: 'Welcome, Tsuper! Passengers speak in Filipino here—saying how many are riding, their stop, and either asking "Magkano po?" (How much?) or paying "Bayad po!". Right now, this passenger asks: "Magkano po papuntang Jollybeh?"',
     btn: 'Next →',
   },
   {
     targets: ['side-tabs'],
     title: 'Step 2 of 7: Taripa & Salita ng Tsuper',
-    text: 'Click the top-left icons anytime: Taripa (left) opens the Fare Matrix—Terminal to Jollibee is ₱10 (multiply for 2+ riders)—and Salita ng Tsuper (right) translates Filipino number words like "Diyes" (₱10) and "Bente" (₱20).',
+    text: 'Click the top-left icons anytime: Taripa (left) opens the Fare Matrix—Terminal to Jollybeh is ₱10 (multiply for 2+ riders)—and Salita ng Tsuper (right) translates Filipino number words like "Diyes" (₱10) and "Bente" (₱20).',
     btn: 'Next →',
     onLeave: (play) => { if (play.panel) play.setDrawer(null, false); },
   },
@@ -55,7 +55,7 @@ const STEPS = [
   {
     targets: ['btn-suklian'],
     title: 'Step 7 of 7: Press SUKLIAN to Drive!',
-    text: '₱10 change is ready! Click the green SUKLIAN button to hand over the change and start driving toward Jollibee. Keep practicing with upcoming passengers until you reach Palengke!',
+    text: '₱10 change is ready! Click the green SUKLIAN button to hand over the change and start driving toward Jollybeh. Keep practicing with upcoming passengers until you reach Palengke!',
     waitEvent: 'submit',
     check: (res) => res && res.correct,
   },

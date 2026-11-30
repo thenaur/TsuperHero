@@ -27,7 +27,7 @@ export const SFX_TRACKS = {
 };
 
 export const STOP_BACKGROUNDS = {
-  Jollibee: '../assets/resto.png',
+  Jollybeh: '../assets/resto.png',
   Palengke: '../assets/palengke.png',
   Munisipyo: '../assets/munisipyo.png',
   Hospital: '../assets/hospital.png',
@@ -76,7 +76,7 @@ export const CUSTOM_ASSETS = {
     preview: '../assets/customization/morning/PreviewMorning.png',
     roadGif: '../assets/customization/morning/RoadLoopMorning.gif',
     stopBackgrounds: {
-      Jollibee: '../assets/customization/morning/RestoMorning.png',
+      Jollybeh: '../assets/customization/morning/RestoMorning.png',
       Palengke: '../assets/customization/morning/PalengkeMorning.png',
       Munisipyo: '../assets/customization/morning/MunisipyoMorning.png',
       Hospital: '../assets/customization/morning/HospitalMorning.png',
@@ -89,7 +89,7 @@ export const CUSTOM_ASSETS = {
     preview: '../assets/customization/night/PreviewNight.png',
     roadGif: '../assets/customization/night/RoadloopNight.gif',
     stopBackgrounds: {
-      Jollibee: '../assets/customization/night/RestoNight.png',
+      Jollybeh: '../assets/customization/night/RestoNight.png',
       Palengke: '../assets/customization/night/PalengkeNight.png',
       Munisipyo: '../assets/customization/night/MunisipyoNight.png',
       Hospital: '../assets/customization/night/HospitalNight.png',
@@ -102,7 +102,7 @@ export const CUSTOM_ASSETS = {
     preview: '../assets/customization/dawn/PreviewDawn.png',
     roadGif: '../assets/customization/dawn/RoadLoopDawn.gif',
     stopBackgrounds: {
-      Jollibee: '../assets/customization/dawn/RestoDawn.png',
+      Jollybeh: '../assets/customization/dawn/RestoDawn.png',
       Palengke: '../assets/customization/dawn/PalengkeDawn.png',
       Munisipyo: '../assets/customization/dawn/MunisipyoDawn.png',
       Hospital: '../assets/customization/dawn/HospitalDawn.png',
