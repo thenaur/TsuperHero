@@ -18,7 +18,7 @@ import {
   STOP_BACKGROUNDS,
   BGM_TRACKS,
   getCustomAssets,
-} from './assets.js?v=2';
+} from './assets.js?v=3';
 
 const $ = (id) => document.getElementById(id);
 const FADE_MS = 500;
@@ -192,6 +192,7 @@ export class Play {
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => {
         if (!this.ended && this.panel) this.fitDrawerContent();
+        if (!this.ended && this.run.phase === 'question') this.fitChoiceButtons();
       });
     }
 
@@ -526,6 +527,7 @@ export class Play {
             this.buildFareTable();
             this.routePct = 0;
             this.updateRouteBarVisual(0);
+            this.sfx('win');
             this.showDayBanner(run.day, '');
             this.later(DAY_BANNER_MS, finishResume);
           } else {
@@ -716,7 +718,8 @@ export class Play {
   // ---------- actions ----------
   addMoney(value) {
     if (this.isAtStopScene || this.run.addMoney(value) === null) return;
-    this.sfx('coin');
+    const denom = DENOMS.find((d) => d.value === value);
+    this.sfx(denom?.kind === 'bill' ? 'bill' : 'coin');
     this.render();
     this.emit('change', this.run.givenTotal);
   }
@@ -751,7 +754,9 @@ export class Play {
         this.patienceLeft = Math.min(this.patienceMax, Math.max(this.patienceLeft + 5, this.patienceMax * 0.65));
         this.updateTimerBarVisual();
       }
+      this._suppressBubbleSfx = true;
       this.render(true);
+      this._suppressBubbleSfx = false;
       return;
     }
 
@@ -760,7 +765,9 @@ export class Play {
       this.patienceLeft = Math.min(this.patienceMax, Math.max(this.patienceLeft + 5, this.patienceMax * 0.65));
       this.updateTimerBarVisual();
     }
+    this._suppressBubbleSfx = true;
     this.render(true);
+    this._suppressBubbleSfx = false;
     if (!a.correct) {
       this.showFeedback(`Correct fare: ₱${a.answer}`, 'bad');
       this.feedbackTimer = this.later(1500, () => this.hideFeedback());
@@ -770,7 +777,7 @@ export class Play {
 
   useHint() {
     if (this.isAtStopScene || this.hintOn || !this.run.useHint()) return;
-    this.sfx('tap');
+    this.sfx('hint');
     this.setHint(true);
     this.emit('hint', this.run.hintsLeft);
   }
@@ -910,7 +917,7 @@ export class Play {
       void drawer.offsetWidth;
       drawer.classList.add('pop-in');
     }
-    if (emit) { this.sfx('tap'); this.emit('drawer', panel); }
+    if (emit) { this.sfx('bill'); this.emit('drawer', panel); }
   }
 
   showFeedback(text, kind, withButton = false) {
@@ -926,6 +933,25 @@ export class Play {
     this.cancel(this.feedbackTimer);
     this.feedbackTimer = null;
     $('feedback').hidden = true;
+  }
+
+  fitChoiceButtons() {
+    const wrap = $('choices');
+    if (!wrap || wrap.hidden) return;
+    for (const btn of wrap.querySelectorAll('.choice')) {
+      const label = btn.textContent || '';
+      let size = label.includes(' ') || label.length > 9 ? 11.5 : 14;
+      btn.style.fontSize = `${size}px`;
+      btn.style.letterSpacing = size <= 10 ? '-0.5px' : '';
+      while (
+        (btn.scrollWidth > btn.clientWidth + 1 || btn.scrollHeight > 44) &&
+        size > 8
+      ) {
+        size = Math.round((size - 0.5) * 10) / 10;
+        btn.style.fontSize = `${size}px`;
+        btn.style.letterSpacing = size <= 10 ? '-0.5px' : '';
+      }
+    }
   }
 
   // ---------- speech bubble stepped pixel pop-in + automatic font fitting ----------
@@ -958,6 +984,15 @@ export class Play {
       bubble.classList.remove('pop-in');
       void bubble.offsetWidth;
       bubble.classList.add('pop-in');
+      if (
+        changed &&
+        !this.isAtStopScene &&
+        !this._suppressBubbleSfx &&
+        text !== 'SALAMAT PO!' &&
+        text !== 'THANK YOU PO!'
+      ) {
+        this.sfx('hint');
+      }
     }
   }
 
@@ -1013,6 +1048,7 @@ export class Play {
           btns[i].dataset.value = v;
           btns[i].textContent = this.hintOn ? `₱${v}` : pesoWord(v).toUpperCase();
         });
+        this.fitChoiceButtons();
         $('btn-hint').disabled = this.hintOn || run.hintsLeft <= 0;
       }
 

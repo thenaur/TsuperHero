@@ -5,16 +5,17 @@ import { Emitter } from '../application/emitter.js?v=1';
 import { createProgressService } from '../application/progress-service.js?v=1';
 import { createFirebaseSessionGateway } from '../infrastructure/firebase-session-gateway.js?v=1';
 import { createLocalSettingsStore } from '../infrastructure/settings-store.js?v=1';
-import { createWebAudioAdapter } from '../infrastructure/web-audio.js?v=3';
+import { createWebAudioAdapter } from '../infrastructure/web-audio.js?v=4';
+import { SFX_TRACKS } from '../presentation/assets.js?v=3';
 import { fitStage } from '../presentation/layout.js?v=9';
-import { Play, setAnimationsFrozen } from '../presentation/play.js?v=34';
-import { TutorialGuide } from '../presentation/tutorial.js?v=23';
+import { Play, setAnimationsFrozen } from '../presentation/play.js?v=36';
+import { TutorialGuide } from '../presentation/tutorial.js?v=24';
 
 const $ = (id) => document.getElementById(id);
 
 const progressService = createProgressService(createFirebaseSessionGateway());
 const settingsStore = createLocalSettingsStore();
-const audio = createWebAudioAdapter();
+const audio = createWebAudioAdapter(SFX_TRACKS);
 
 let currentPlay = null;
 let currentGuide = null;
@@ -80,6 +81,7 @@ async function handleStageEnd(summary) {
 
   if (summary.stageId === 'tutorial') {
     await progressService.completeTutorial();
+    audio.sfx('win');
     title.textContent = "You're Ready!";
     body.textContent = 'Tutorial (Level 0) complete! You now know how to read the Taripa, give exact change, protect your hearts, and follow the route progress bar.';
     stats.hidden = true;
@@ -88,6 +90,9 @@ async function handleStageEnd(summary) {
   } else if (summary.stageId.startsWith('endless-')) {
     const diff = summary.stageId.slice(8);
     const res = await progressService.recordEndlessRun(diff, summary.score);
+    const earnedReward = res.starsAfter > res.starsBefore || (res.newlyUnlocked?.length || 0) > 0;
+    audio.sfx('gameover');
+    if (earnedReward) setTimeout(() => audio.sfx('equip'), 750);
     title.textContent = 'Game Over (Endless Mode)';
     const dayText = `Reached Day ${summary.day || 1}`;
     body.textContent = `${dayText} • Stars Earned: ★ ${res.starsAfter} / 3${res.newBest ? ' (New High Score!)' : ''}`;
@@ -99,6 +104,7 @@ async function handleStageEnd(summary) {
   } else if (summary.outcome === 'complete') {
     const lvlIdx = LEVEL_ORDER.indexOf(summary.stageId);
     await progressService.completeLevel(Math.max(0, lvlIdx));
+    audio.sfx('win');
     const nextStageId = STAGES[summary.stageId]?.next;
     stats.hidden = false;
     $('pg-score').textContent = summary.score;
@@ -116,6 +122,7 @@ async function handleStageEnd(summary) {
       primary.onclick = () => { location.href = './login.html?section=gamemode'; };
     }
   } else {
+    audio.sfx('gameover');
     title.textContent = 'Out of Hearts!';
     body.textContent = 'You ran out of lives before reaching the final stop. Try again from the first stop!';
     stats.hidden = false;
@@ -151,12 +158,20 @@ for (const b of document.querySelectorAll('[data-start-stage]')) {
   };
 }
 
-$('set-volume').value = Math.round(settings.volume * 100);
+const volSlider = $('set-volume');
+const syncVolumeTrack = (pct) => {
+  volSlider.style.setProperty('--vol', `${Math.max(0, Math.min(100, pct))}%`);
+};
+const initVolPct = Math.round(settings.volume * 100);
+volSlider.value = initVolPct;
+syncVolumeTrack(initVolPct);
 $('set-sfx').checked = !!settings.sfx;
 $('version-label').textContent = `v${VERSION}`;
 
-$('set-volume').oninput = (e) => {
-  settings.volume = Number(e.target.value) / 100;
+volSlider.oninput = (e) => {
+  const pct = Number(e.target.value);
+  syncVolumeTrack(pct);
+  settings.volume = pct / 100;
   audio.setSettings(settings);
   settingsStore.save(settings);
 };

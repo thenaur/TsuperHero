@@ -13,6 +13,19 @@ export const BGM_TRACKS = {
   newyear: '../assets/audio/bgm/NewYearBGM.mp3',
 };
 
+export const SFX_TRACKS = {
+  tap: '../assets/audio/sfx/tap.mp3',
+  coin: '../assets/audio/sfx/coin.mp3',
+  bill: '../assets/audio/sfx/bill.mp3',
+  hint: '../assets/audio/sfx/hint.mp3',
+  correct: '../assets/audio/sfx/correct.mp3',
+  wrong: '../assets/audio/sfx/wrong.mp3',
+  equip: '../assets/audio/sfx/equip.mp3',
+  stop: '../assets/audio/sfx/stop.mp3',
+  win: '../assets/audio/sfx/win.mp3',
+  gameover: '../assets/audio/sfx/gameover.mp3',
+};
+
 export const STOP_BACKGROUNDS = {
   Jollibee: '../assets/resto.png',
   Palengke: '../assets/palengke.png',

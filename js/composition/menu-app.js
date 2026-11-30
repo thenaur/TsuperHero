@@ -4,13 +4,14 @@ import { createAuthService } from '../application/auth-service.js?v=1';
 import { createFirebaseProfileRepo } from '../infrastructure/firebase-profile-repo.js?v=1';
 import { createFirebaseAuthGateway } from '../infrastructure/firebase-auth-gateway.js?v=1';
 import { createLocalSettingsStore } from '../infrastructure/settings-store.js?v=1';
-import { createWebAudioAdapter } from '../infrastructure/web-audio.js?v=3';
-import { startMenuController } from '../presentation/menu-controller.js?v=2';
+import { createWebAudioAdapter } from '../infrastructure/web-audio.js?v=4';
+import { SFX_TRACKS } from '../presentation/assets.js?v=3';
+import { startMenuController } from '../presentation/menu-controller.js?v=4';
 
 const profileRepo = createFirebaseProfileRepo();
 const authGateway = createFirebaseAuthGateway();
 const authService = createAuthService({ authGateway, profileRepo });
 const settingsStore = createLocalSettingsStore();
-const audio = createWebAudioAdapter();
+const audio = createWebAudioAdapter(SFX_TRACKS);
 
 startMenuController({ authService, settingsStore, audio });

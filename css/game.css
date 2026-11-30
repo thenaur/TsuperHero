@@ -628,7 +628,7 @@ html, body {
 #choices {
   width: 100%;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: 8px;
   margin-top: 8px;
 }
@@ -638,15 +638,24 @@ html, body {
 }
 
 .choice {
-  flex: 1;
-  height: 36px;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 10px;
   border: none;
   background: url("../assets/graybutton.png") no-repeat center center / 100% 100%;
   image-rendering: pixelated;
   font-family: 'Silkscreen', 'Press Start 2P', monospace;
   font-size: 14px;
+  line-height: 1.15;
   color: #111;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .choice:hover {
@@ -674,6 +683,7 @@ html, body {
   width: 34px;
   height: 40px;
   flex-shrink: 0;
+  align-self: center;
   border: none;
   background: transparent;
   cursor: pointer;
@@ -1529,16 +1539,78 @@ html, body {
 }
 
 .pause-slider {
+  -webkit-appearance: none;
+  appearance: none;
   width: 210px;
-  accent-color: #8c1d28;
+  height: 16px;
+  margin: 0;
+  border-radius: 0;
+  border: 3px solid #000;
+  background: linear-gradient(90deg, #8c1d28 0%, #8c1d28 var(--vol, 80%), #e8ba93 var(--vol, 80%), #e8ba93 100%);
+  box-shadow: 2px 2px 0 #000;
+  cursor: pointer;
+  outline: none;
+}
+
+.pause-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 24px;
+  border-radius: 0;
+  background: #fff1d0;
+  border: 3px solid #000;
+  box-shadow: 2px 2px 0 #000;
+  cursor: pointer;
+}
+
+.pause-slider::-webkit-slider-thumb:hover {
+  background: #fff8e4;
+}
+
+.pause-slider::-moz-range-thumb {
+  width: 14px;
+  height: 22px;
+  border-radius: 0;
+  background: #fff1d0;
+  border: 3px solid #000;
+  box-shadow: 2px 2px 0 #000;
   cursor: pointer;
 }
 
 .pause-checkbox {
-  width: 22px;
-  height: 22px;
-  accent-color: #8c1d28;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border-radius: 0;
+  border: 3px solid #000;
+  background-color: #e8ba93;
+  box-shadow: 2px 2px 0 #000;
   cursor: pointer;
+  display: inline-block;
+  vertical-align: middle;
+  image-rendering: pixelated;
+}
+
+.pause-checkbox:checked {
+  background-color: #8c1d28;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Crect x='2' y='6' width='2' height='2' fill='%23fff1d0'/%3E%3Crect x='4' y='8' width='2' height='2' fill='%23fff1d0'/%3E%3Crect x='6' y='6' width='2' height='2' fill='%23fff1d0'/%3E%3Crect x='8' y='4' width='2' height='2' fill='%23fff1d0'/%3E%3Crect x='9' y='2' width='2' height='2' fill='%23fff1d0'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.pause-checkbox:active {
+  transform: translateY(2px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+.pixel-svg {
+  display: block;
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
 }
 
 .pause-btn {

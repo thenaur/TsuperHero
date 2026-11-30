@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TsuperHero – Gameplay</title>
   <link rel="icon" href="data:,">
+<<<<<<< HEAD
   <link rel="stylesheet" href="../css/game.css?v=32">
+=======
+  <link rel="stylesheet" href="../css/game.css?v=33">
+>>>>>>> a9aecdf42590dd680f9132c2e0bf0647aac0f12e
 </head>
 <body>
   <div id="stage">
@@ -179,22 +183,45 @@
 
         <div class="pause-icon-row">
           <button id="menu-restart-stage" class="pause-btn pause-icon-btn" type="button" data-start-stage="level1" title="Restart Level 1" aria-label="Restart Level 1">
-            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-              <path d="M12 5a7 7 0 1 1-6.1 3.6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"/>
-              <polygon points="3,4 11,4 6,11" fill="currentColor"/>
+            <svg class="pixel-svg" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="6" y="1" width="1" height="1" fill="currentColor"/>
+              <rect x="5" y="2" width="2" height="1" fill="currentColor"/>
+              <rect x="4" y="3" width="8" height="1" fill="currentColor"/>
+              <rect x="5" y="4" width="8" height="1" fill="currentColor"/>
+              <rect x="6" y="5" width="1" height="1" fill="currentColor"/>
+              <rect x="11" y="5" width="2" height="1" fill="currentColor"/>
+              <rect x="12" y="6" width="2" height="5" fill="currentColor"/>
+              <rect x="2" y="9" width="2" height="2" fill="currentColor"/>
+              <rect x="3" y="11" width="2" height="1" fill="currentColor"/>
+              <rect x="11" y="11" width="2" height="1" fill="currentColor"/>
+              <rect x="4" y="12" width="8" height="1" fill="currentColor"/>
+              <rect x="5" y="13" width="6" height="1" fill="currentColor"/>
             </svg>
           </button>
 
           <button id="menu-close" class="pause-btn pause-icon-btn pause-play-btn" type="button" title="Resume Game" aria-label="Resume Game">
-            <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
-              <polygon points="6,4 20,12 6,20" fill="currentColor"/>
+            <svg class="pixel-svg" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="3" y="2" width="2" height="12" fill="currentColor"/>
+              <rect x="5" y="3" width="2" height="10" fill="currentColor"/>
+              <rect x="7" y="4" width="2" height="8" fill="currentColor"/>
+              <rect x="9" y="5" width="2" height="6" fill="currentColor"/>
+              <rect x="11" y="6" width="2" height="4" fill="currentColor"/>
+              <rect x="13" y="7" width="1" height="2" fill="currentColor"/>
             </svg>
           </button>
 
           <button id="menu-home" class="pause-btn pause-icon-btn" type="button" title="Back to Main Menu" aria-label="Back to Main Menu" onclick="location.href='./login.html?section=menu'">
-            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-              <path d="M3 11.5L12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/>
-              <path d="M6 10.5V20h4.5v-5.5h3V20H18v-9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/>
+            <svg class="pixel-svg" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="7" y="1" width="2" height="1" fill="currentColor"/>
+              <rect x="6" y="2" width="4" height="1" fill="currentColor"/>
+              <rect x="5" y="3" width="6" height="1" fill="currentColor"/>
+              <rect x="4" y="4" width="8" height="1" fill="currentColor"/>
+              <rect x="3" y="5" width="10" height="1" fill="currentColor"/>
+              <rect x="2" y="6" width="12" height="1" fill="currentColor"/>
+              <rect x="1" y="7" width="14" height="1" fill="currentColor"/>
+              <rect x="3" y="8" width="10" height="2" fill="currentColor"/>
+              <rect x="3" y="10" width="3" height="5" fill="currentColor"/>
+              <rect x="10" y="10" width="3" height="5" fill="currentColor"/>
             </svg>
           </button>
         </div>
@@ -223,6 +250,6 @@
     </div>
   </div>
 
-  <script type="module" src="../js/composition/game-app.js?v=5"></script>
+  <script type="module" src="../js/composition/game-app.js?v=8"></script>
 </body>
 </html>
