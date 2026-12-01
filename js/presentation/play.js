@@ -197,32 +197,37 @@ export class Play {
     }
 
     if (this.run.endless) {
-      // Fade smoothly into the Day 1 transition screen, hold, then fade out to the road
+      // Initial Sequence (Day 1):
+      // 1. Set the black screen overlay to opaque immediately (no fade-in).
+      // 2. Fade in the "Day 1" text.
+      // 3. Simultaneously fade out both the "Day 1" text and the black screen overlay.
       const curtain = $('fade-curtain');
       this.render(false);
       this.showBubbleText('');
       this.isAtStopScene = true;
       this.progressPaused = true;
       if (curtain) {
-        curtain.classList.remove('instant', 'dark');
+        curtain.classList.add('instant', 'dark');
         void curtain.offsetWidth;
-        curtain.classList.add('dark');
+        curtain.classList.remove('instant');
       }
-      this.showDayBanner(this.run.day, '', false);
       this.startLoop();
-      this.later(FADE_MS + DAY_BANNER_MS, () => {
-        this.hideDayBanner();
-        this.isAtStopScene = false;
-        this.progressPaused = false;
-        this.resetPatience();
-        this.render(false);
-        this.showBubbleText('');
-        if (curtain) curtain.classList.remove('dark');
-        this.later(FADE_MS, () => {
-          const banner = $('day-banner');
-          if (banner && !banner.classList.contains('visible')) banner.hidden = true;
+      this.later(50, () => {
+        this.showDayBanner(this.run.day, '', false);
+        this.later(FADE_MS + DAY_BANNER_MS, () => {
+          this.hideDayBanner();
+          this.isAtStopScene = false;
+          this.progressPaused = false;
+          this.resetPatience();
+          this.render(false);
+          this.showBubbleText('');
+          if (curtain) curtain.classList.remove('dark');
+          this.later(FADE_MS, () => {
+            const banner = $('day-banner');
+            if (banner && !banner.classList.contains('visible')) banner.hidden = true;
+          });
+          this.later(260, () => this.render(true));
         });
-        this.later(260, () => this.render(true));
       });
       return;
     }
@@ -461,7 +466,10 @@ export class Play {
 
     const curtain = $('fade-curtain');
     const banner = $('day-banner');
-    if (banner) banner.hidden = true;
+    if (banner) {
+      banner.classList.remove('visible', 'instant');
+      banner.hidden = true;
+    }
 
     const missedOnArrival = !run.practice && (run.phase === 'question' || run.phase === 'paying');
 
@@ -523,14 +531,18 @@ export class Play {
           };
 
           if (isEndlessNewDay) {
+            // Subsequent Sequences (Day N):
+            // 1. Black screen overlay has already faded in above.
+            // 2. Fade in the "Day N" text.
+            // 3. Simultaneously fade out both the "Day N" text and the black screen overlay.
             $('hud-stage').textContent = shortStageBadge(this.stage, run.day);
             this.buildRouteBar();
             this.buildFareTable();
             this.routePct = 0;
             this.updateRouteBarVisual(0);
             this.sfx('win');
-            this.showDayBanner(run.day, '');
-            this.later(DAY_BANNER_MS, finishResume);
+            this.showDayBanner(run.day, '', false);
+            this.later(FADE_MS + DAY_BANNER_MS, finishResume);
           } else {
             finishResume();
           }
@@ -655,8 +667,9 @@ export class Play {
     $('timer-bar-wrap').hidden = false;
     $('hud-score-wrap').hidden = run.practice;
     $('hud-streak-wrap').hidden = run.practice;
-    $('hud-hint-top').hidden = !(stage.hints > 0);
-    $('btn-hint').hidden = !(stage.hints > 0);
+    const hasHints = !run.endless && stage.hints > 0;
+    $('hud-hint-top').hidden = !hasHints;
+    $('btn-hint').hidden = !hasHints;
 
     // Build pixel heart icons using custom assets/hearts.png
     const heartTotal = run.practice ? 5 : Math.max(1, run.maxLives);
@@ -1050,7 +1063,9 @@ export class Play {
           btns[i].textContent = this.hintOn ? `₱${v}` : pesoWord(v).toUpperCase();
         });
         this.fitChoiceButtons();
-        $('btn-hint').disabled = this.hintOn || run.hintsLeft <= 0;
+        const hintBtn = $('btn-hint');
+        hintBtn.hidden = run.endless || !(this.stage.hints > 0);
+        hintBtn.disabled = hintBtn.hidden || this.hintOn || run.hintsLeft <= 0;
       }
 
       // Payment & change display (SukliContainer)

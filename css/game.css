@@ -848,6 +848,10 @@ body {
   cursor: not-allowed;
 }
 
+#btn-hint[hidden] {
+  display: none !important;
+}
+
 /* ---- Custom Pixel Hearts (assets/hearts.png) & Sample C Timer Bar Above Money Box ---- */
 #status-above-tray {
   position: absolute;
@@ -1413,7 +1417,7 @@ body {
   box-shadow: 0 0 0 4px #120c0e, 8px 8px 0 rgba(0, 0, 0, 0.7);
   opacity: 0;
   transform: scale(0.96);
-  transition: opacity 420ms ease-in-out, transform 420ms ease-in-out;
+  transition: opacity 480ms ease-in-out, transform 480ms ease-in-out;
 }
 
 #day-banner.visible {
@@ -1711,7 +1715,7 @@ body {
   font-size: 12px;
   color: #3b2a1e;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
 }
 
 /* ---- PAUSE Modal (Simple Retro Style Matching Main Menu Settings) ---- */
