@@ -1477,46 +1477,105 @@ body {
   letter-spacing: 1px;
 }
 
-/* ---- Guided Tutorial Step Card ---- */
-@keyframes tutGlowPulse {
-
+/* ---- Guided Tutorial Step Card & Shape-Aligned Pixel Highlights ---- */
+@keyframes tutPixelPulse {
   0%,
   100% {
-    outline-color: #ffd166;
-    box-shadow: 0 0 0 7px rgba(255, 209, 102, 0.55), 0 0 18px rgba(255, 209, 102, 0.75);
+    filter:
+      drop-shadow(3px 0 0 #ffd166)
+      drop-shadow(-3px 0 0 #ffd166)
+      drop-shadow(0 3px 0 #ffd166)
+      drop-shadow(0 -3px 0 #ffd166)
+      drop-shadow(2px 0 0 #140e10)
+      drop-shadow(-2px 0 0 #140e10)
+      drop-shadow(0 2px 0 #140e10)
+      drop-shadow(0 -2px 0 #140e10);
   }
 
   50% {
-    outline-color: #fff3b0;
-    box-shadow: 0 0 0 10px rgba(255, 209, 102, 0.8), 0 0 24px rgba(255, 224, 138, 0.95);
+    filter:
+      drop-shadow(4px 0 0 #fff5b8)
+      drop-shadow(-4px 0 0 #fff5b8)
+      drop-shadow(0 4px 0 #fff5b8)
+      drop-shadow(0 -4px 0 #fff5b8)
+      drop-shadow(2px 0 0 #f59e0b)
+      drop-shadow(-2px 0 0 #f59e0b)
+      drop-shadow(0 2px 0 #f59e0b)
+      drop-shadow(0 -2px 0 #f59e0b);
   }
 }
 
+@keyframes tutBoxPixelPulse {
+  0%,
+  100% {
+    outline-color: #ffd166;
+    box-shadow: 0 0 0 3px #ffd166, 0 0 0 6px #140e10;
+  }
+
+  50% {
+    outline-color: #fff5b8;
+    box-shadow: 0 0 0 4px #fff5b8, 0 0 0 7px #f59e0b;
+  }
+}
+
+@keyframes tutBarPixelPulse {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 4px 0 #ffd166,
+      inset 0 -4px 0 #ffd166,
+      inset 4px 0 0 #ffd166,
+      inset -4px 0 0 #ffd166,
+      inset 0 7px 0 #140e10;
+  }
+
+  50% {
+    box-shadow:
+      inset 0 5px 0 #fff5b8,
+      inset 0 -5px 0 #fff5b8,
+      inset 5px 0 0 #fff5b8,
+      inset -5px 0 0 #fff5b8,
+      inset 0 8px 0 #f59e0b;
+  }
+}
+
+/* Default tutorial highlight: zero-blur stepped pixel outline that traces the exact sprite/element silhouette */
 .tut-highlight {
-  outline: 4px solid #ffd166 !important;
-  box-shadow: 0 0 0 7px rgba(255, 209, 102, 0.55), 0 0 18px rgba(255, 209, 102, 0.75) !important;
-  border-radius: 4px;
-  animation: tutGlowPulse 1.2s ease-in-out infinite;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  image-rendering: pixelated;
+  animation: tutPixelPulse 720ms steps(2, end) infinite;
   z-index: 28 !important;
 }
 
-#hud-lives.tut-highlight,
-#hud-hint-top.tut-highlight,
-#status-above-tray.tut-highlight {
-  padding: 4px 10px;
-  background: rgba(20, 14, 16, 0.65);
+#speech-bubble.pop-in.tut-highlight {
+  animation: pixelBubblePop 300ms steps(4, end) 1, tutPixelPulse 720ms steps(2, end) infinite;
 }
 
-#pay-actions.tut-highlight,
-#tray-tools.tut-highlight {
-  padding: 4px;
-  background: rgba(255, 209, 102, 0.18);
+/* Text-only top HUD counter ("HINTS: x3"): crisp rectangular pixel frame aligned to the badge */
+#hud-hint-top.tut-highlight {
+  filter: none !important;
+  padding: 2px 8px;
+  background: rgba(20, 14, 16, 0.82);
+  outline: 3px solid #ffd166 !important;
+  outline-offset: 0;
+  box-shadow: 0 0 0 3px #ffd166, 0 0 0 6px #140e10 !important;
+  animation: tutBoxPixelPulse 720ms steps(2, end) infinite;
 }
 
+/* Full-width bottom route bar: flush inset pixel border so edges are never clipped by #stage */
 #bottom-route-bar.tut-highlight {
-  outline-offset: -5px;
-  box-shadow: inset 0 0 0 6px #ffd166, 0 -6px 18px rgba(255, 209, 102, 0.75) !important;
-  border-radius: 0;
+  filter: none !important;
+  outline: none !important;
+  border-radius: 0 !important;
+  box-shadow:
+    inset 0 4px 0 #ffd166,
+    inset 0 -4px 0 #ffd166,
+    inset 4px 0 0 #ffd166,
+    inset -4px 0 0 #ffd166,
+    inset 0 7px 0 #140e10 !important;
+  animation: tutBarPixelPulse 720ms steps(2, end) infinite;
 }
 
 #tutorial-bar {
