@@ -1,10 +1,10 @@
 // Presentation Layer: Menu, Auth, Gamemode, Settings & Customize navigation controller.
 // Depends ONLY on Domain/Presentation modules and injected Application services / ports.
 // Zero direct Firebase, Firestore, localStorage, or WebAudio imports.
-import { VERSION } from '../domain/data.js?v=29';
-import { bindViewportResize, setupFullscreenButton, setupRotateOverlay } from './layout.js?v=12';
-import { BGM_TRACKS } from './assets.js?v=3';
-import { createCustomizeUI } from './customize.js?v=8';
+import { VERSION } from '../domain/data.js?v=30';
+import { bindViewportResize, setupFullscreenButton, setupRotateOverlay } from './layout.js?v=13';
+import { BGM_TRACKS } from './assets.js?v=4';
+import { createCustomizeUI } from './customize.js?v=9';
 
 const $ = (id) => document.getElementById(id);
 const SECTIONS = ['sec-startup', 'sec-login', 'sec-signup', 'sec-mainmenu', 'sec-gamemode', 'sec-customize'];
@@ -242,28 +242,35 @@ export function startMenuController({ authService, settingsStore, audio }) {
   };
 
   // Settings bindings
-  const volSlider = $('opt-volume');
-  const syncVolumeTrack = (pct) => {
-    volSlider.style.setProperty('--vol', `${Math.max(0, Math.min(100, pct))}%`);
+  const musicSlider = $('opt-volume');
+  const sfxSlider = $('opt-sfx');
+  const syncSliderTrack = (el, pct) => {
+    el.style.setProperty('--vol', `${Math.max(0, Math.min(100, pct))}%`);
   };
-  const initVolPct = Math.round(settings.volume * 100);
-  volSlider.value = initVolPct;
-  syncVolumeTrack(initVolPct);
-  $('opt-sfx').checked = !!settings.sfx;
+  const initMusicPct = Math.round(settings.musicVolume * 100);
+  const initSfxPct = Math.round(settings.sfxVolume * 100);
+  musicSlider.value = initMusicPct;
+  syncSliderTrack(musicSlider, initMusicPct);
+  sfxSlider.value = initSfxPct;
+  syncSliderTrack(sfxSlider, initSfxPct);
   $('version-text').textContent = `v${VERSION}`;
 
-  volSlider.oninput = (e) => {
+  musicSlider.oninput = (e) => {
     const pct = Number(e.target.value);
-    syncVolumeTrack(pct);
-    settings.volume = pct / 100;
+    syncSliderTrack(musicSlider, pct);
+    settings.musicVolume = pct / 100;
     audio.setSettings(settings);
     settingsStore.save(settings);
   };
-  $('opt-sfx').onchange = (e) => {
-    settings.sfx = e.target.checked;
+  sfxSlider.oninput = (e) => {
+    const pct = Number(e.target.value);
+    syncSliderTrack(sfxSlider, pct);
+    settings.sfxVolume = pct / 100;
     audio.setSettings(settings);
     settingsStore.save(settings);
-    if (settings.sfx) audio.sfx('tap');
+  };
+  sfxSlider.onchange = () => {
+    if (settings.sfxVolume > 0) audio.sfx('tap');
   };
 
   // Restore session when returning from game.html while already logged in

@@ -1,15 +1,15 @@
 // Composition Root (Outermost Ring): Bootstraps html/game.html.
 // Wires concrete Infrastructure adapters into Application services and Presentation views.
-import { STAGES, LEVEL_ORDER, VERSION, getStage } from '../domain/data.js?v=29';
+import { STAGES, LEVEL_ORDER, VERSION, getStage } from '../domain/data.js?v=30';
 import { Emitter } from '../application/emitter.js?v=1';
-import { createProgressService } from '../application/progress-service.js?v=1';
+import { createProgressService } from '../application/progress-service.js?v=2';
 import { createFirebaseSessionGateway } from '../infrastructure/firebase-session-gateway.js?v=1';
-import { createLocalSettingsStore } from '../infrastructure/settings-store.js?v=1';
-import { createWebAudioAdapter } from '../infrastructure/web-audio.js?v=4';
-import { SFX_TRACKS } from '../presentation/assets.js?v=3';
-import { bindViewportResize, setupFullscreenButton, setupRotateOverlay } from '../presentation/layout.js?v=12';
-import { Play, setAnimationsFrozen } from '../presentation/play.js?v=37';
-import { TutorialGuide } from '../presentation/tutorial.js?v=24';
+import { createLocalSettingsStore } from '../infrastructure/settings-store.js?v=2';
+import { createWebAudioAdapter } from '../infrastructure/web-audio.js?v=5';
+import { SFX_TRACKS } from '../presentation/assets.js?v=4';
+import { bindViewportResize, setupFullscreenButton, setupRotateOverlay } from '../presentation/layout.js?v=13';
+import { Play, setAnimationsFrozen } from '../presentation/play.js?v=38';
+import { TutorialGuide } from '../presentation/tutorial.js?v=25';
 
 const $ = (id) => document.getElementById(id);
 
@@ -164,28 +164,35 @@ for (const b of document.querySelectorAll('[data-start-stage]')) {
   };
 }
 
-const volSlider = $('set-volume');
-const syncVolumeTrack = (pct) => {
-  volSlider.style.setProperty('--vol', `${Math.max(0, Math.min(100, pct))}%`);
+const musicSlider = $('set-volume');
+const sfxSlider = $('set-sfx');
+const syncSliderTrack = (el, pct) => {
+  el.style.setProperty('--vol', `${Math.max(0, Math.min(100, pct))}%`);
 };
-const initVolPct = Math.round(settings.volume * 100);
-volSlider.value = initVolPct;
-syncVolumeTrack(initVolPct);
-$('set-sfx').checked = !!settings.sfx;
+const initMusicPct = Math.round(settings.musicVolume * 100);
+const initSfxPct = Math.round(settings.sfxVolume * 100);
+musicSlider.value = initMusicPct;
+syncSliderTrack(musicSlider, initMusicPct);
+sfxSlider.value = initSfxPct;
+syncSliderTrack(sfxSlider, initSfxPct);
 $('version-label').textContent = `v${VERSION}`;
 
-volSlider.oninput = (e) => {
+musicSlider.oninput = (e) => {
   const pct = Number(e.target.value);
-  syncVolumeTrack(pct);
-  settings.volume = pct / 100;
+  syncSliderTrack(musicSlider, pct);
+  settings.musicVolume = pct / 100;
   audio.setSettings(settings);
   settingsStore.save(settings);
 };
-$('set-sfx').onchange = (e) => {
-  settings.sfx = e.target.checked;
+sfxSlider.oninput = (e) => {
+  const pct = Number(e.target.value);
+  syncSliderTrack(sfxSlider, pct);
+  settings.sfxVolume = pct / 100;
   audio.setSettings(settings);
   settingsStore.save(settings);
-  if (settings.sfx) audio.sfx('tap');
+};
+sfxSlider.onchange = () => {
+  if (settings.sfxVolume > 0) audio.sfx('tap');
 };
 
 // Boot: load profile (or guest mode) and launch requested stage

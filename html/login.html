@@ -120,12 +120,12 @@
       <div class="menu-card">
         <h2>SETTINGS</h2>
         <div class="menu-row">
-          <label for="opt-volume">VOLUME</label>
-          <input id="opt-volume" type="range" min="0" max="100" value="80">
+          <label for="opt-volume">MUSIC</label>
+          <input id="opt-volume" type="range" min="0" max="100" value="80" aria-label="Music Volume">
         </div>
         <div class="menu-row">
           <label for="opt-sfx">SOUND EFFECTS</label>
-          <input id="opt-sfx" type="checkbox" checked>
+          <input id="opt-sfx" type="range" min="0" max="100" value="80" aria-label="Sound Effects Volume">
         </div>
         <div class="modal-close-wrap">
           <button id="btn-close-settings" class="pixel-btn" type="button"><span>CLOSE</span></button>
@@ -178,6 +178,6 @@
     </div>
   </div>
 
-  <script type="module" src="../js/composition/menu-app.js?v=12"></script>
+  <script type="module" src="../js/composition/menu-app.js?v=15"></script>
 </body>
 </html>
