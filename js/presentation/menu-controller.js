@@ -2,7 +2,7 @@
 // Depends ONLY on Domain/Presentation modules and injected Application services / ports.
 // Zero direct Firebase, Firestore, localStorage, or WebAudio imports.
 import { VERSION } from '../domain/data.js?v=30';
-import { bindViewportResize, setupFullscreenButton, setupRotateOverlay } from './layout.js?v=12';
+import { bindViewportResize, setupFullscreenButton, setupRotateOverlay } from './layout.js?v=13';
 import { BGM_TRACKS } from './assets.js?v=4';
 import { createCustomizeUI } from './customize.js?v=9';
 

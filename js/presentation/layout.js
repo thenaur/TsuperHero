@@ -87,23 +87,55 @@ export function stageRect(el) {
   };
 }
 
-/** Wires a dedicated top-right fullscreen toggle button using the Fullscreen API. */
+const FS_PREF_KEY = 'tsuperhero.fullscreen';
+
+function getFullscreenDocument() {
+  try {
+    if (window.top && window.top !== window && window.top.document) {
+      return window.top.document;
+    }
+  } catch { /* cross-origin or file:// fallback */ }
+  return document;
+}
+
+function readWantFullscreen() {
+  try { return sessionStorage.getItem(FS_PREF_KEY) === '1'; } catch { return false; }
+}
+
+function writeWantFullscreen(on) {
+  try { sessionStorage.setItem(FS_PREF_KEY, on ? '1' : '0'); } catch { /* ignore */ }
+}
+
+/**
+ * Wires a dedicated top-right fullscreen toggle button using the Fullscreen API.
+ * When hosted inside index.html's persistent shell, fullscreens the top-level document
+ * so navigating between login.html and game.html never drops fullscreen.
+ * When opened directly, persists intent in sessionStorage and restores on first gesture.
+ */
 export function setupFullscreenButton(btnId = 'btn-fullscreen') {
   const btn = document.getElementById(btnId);
   if (!btn) return;
-  const docEl = document.documentElement;
+
+  const fsDoc = getFullscreenDocument();
+  const fsRoot = fsDoc.documentElement;
+  const isHostedInShell = fsDoc !== document;
+
   const supported = !!(
-    docEl.requestFullscreen ||
-    docEl.webkitRequestFullscreen ||
-    document.fullscreenEnabled ||
-    document.webkitFullscreenEnabled
+    fsRoot.requestFullscreen ||
+    fsRoot.webkitRequestFullscreen ||
+    fsDoc.fullscreenEnabled ||
+    fsDoc.webkitFullscreenEnabled
   );
   if (!supported) {
     btn.hidden = true;
     return;
   }
 
-  const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  let navigatingAway = false;
+  let entering = false;
+
+  const isFs = () => !!(fsDoc.fullscreenElement || fsDoc.webkitFullscreenElement);
+
   const sync = () => {
     const active = isFs();
     btn.classList.toggle('is-fullscreen', active);
@@ -114,20 +146,84 @@ export function setupFullscreenButton(btnId = 'btn-fullscreen') {
     fitStage();
   };
 
-  btn.addEventListener('click', () => {
-    if (isFs()) {
-      const exit = document.exitFullscreen || document.webkitExitFullscreen;
-      exit?.call(document)?.catch?.(() => {});
-    } else {
-      const enter = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
-      const p = enter?.call(docEl);
+  const enterFs = () => {
+    const enter = fsRoot.requestFullscreen || fsRoot.webkitRequestFullscreen;
+    if (!enter) return;
+    entering = true;
+    writeWantFullscreen(true);
+    try {
+      const p = enter.call(fsRoot);
       if (p && typeof p.then === 'function') {
-        p.then(() => screen.orientation?.lock?.('landscape')?.catch?.(() => {})).catch(() => {});
+        p.then(() => {
+          screen.orientation?.lock?.('landscape')?.catch?.(() => {});
+        }).catch(() => {}).finally(() => {
+          entering = false;
+          sync();
+        });
+      } else {
+        entering = false;
+        sync();
       }
+    } catch {
+      entering = false;
+      sync();
     }
+  };
+
+  const exitFs = () => {
+    writeWantFullscreen(false);
+    const exit = fsDoc.exitFullscreen || fsDoc.webkitExitFullscreen;
+    try {
+      const p = exit?.call(fsDoc);
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch { /* ignore */ }
+  };
+
+  const onFsChange = () => {
+    // Only clear stored preference when the player explicitly exits (e.g. Esc or Exit button),
+    // never when the browser drops fullscreen during a direct page navigation.
+    if (!isFs() && !navigatingAway && !entering) {
+      writeWantFullscreen(false);
+    }
+    sync();
+  };
+
+  btn.addEventListener('click', () => {
+    if (isFs()) exitFs();
+    else enterFs();
   });
 
-  document.addEventListener('fullscreenchange', sync);
-  document.addEventListener('webkitfullscreenchange', sync);
+  // Fallback for direct visits to html/login.html or html/game.html outside index.html:
+  // if fullscreen was active before navigation, immediately restore on the player's first gesture.
+  let restoreHooked = false;
+  const unhookRestore = () => {
+    if (!restoreHooked) return;
+    restoreHooked = false;
+    window.removeEventListener('pointerdown', onRestoreGesture, true);
+    window.removeEventListener('keydown', onRestoreGesture, true);
+  };
+  const onRestoreGesture = (e) => {
+    unhookRestore();
+    if (e?.target && btn.contains(e.target)) return;
+    if (readWantFullscreen() && !isFs()) enterFs();
+  };
+  if (!isHostedInShell && readWantFullscreen() && !isFs()) {
+    restoreHooked = true;
+    window.addEventListener('pointerdown', onRestoreGesture, true);
+    window.addEventListener('keydown', onRestoreGesture, true);
+  }
+
+  fsDoc.addEventListener('fullscreenchange', onFsChange);
+  fsDoc.addEventListener('webkitfullscreenchange', onFsChange);
+
+  const onPageLeave = () => {
+    navigatingAway = true;
+    unhookRestore();
+    fsDoc.removeEventListener('fullscreenchange', onFsChange);
+    fsDoc.removeEventListener('webkitfullscreenchange', onFsChange);
+  };
+  window.addEventListener('beforeunload', () => { navigatingAway = true; });
+  window.addEventListener('pagehide', onPageLeave);
+
   sync();
 }
