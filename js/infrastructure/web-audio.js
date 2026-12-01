@@ -1,6 +1,6 @@
 // Infrastructure Layer: AudioAdapter backed by Web Audio API (SFX) + HTML5 Audio (looping BGM).
 let ctx = null;
-let S = { volume: 0.8, sfx: true };
+let S = { musicVolume: 0.8, sfxVolume: 0.8 };
 
 // Looping BGM state (cozy relative gain so BGM never drowns out SFX)
 const BGM_GAIN = 0.45;
@@ -16,10 +16,26 @@ const sfxBuffers = new Map();
 const sfxPending = new Set();
 const sfxElements = new Map();
 
-function targetBgmVolume() {
-  const v = Number(S.volume);
+function readMusicLevel() {
+  const raw = S?.musicVolume !== undefined ? S.musicVolume : S?.volume;
+  const v = Number(raw);
   if (!Number.isFinite(v) || v <= 0) return 0;
-  return Math.max(0, Math.min(1, v * BGM_GAIN));
+  return Math.max(0, Math.min(1, v));
+}
+
+function readSfxLevel() {
+  const raw = S?.sfxVolume !== undefined ? S.sfxVolume : (S?.sfx === false ? 0 : S?.volume);
+  const v = Number(raw);
+  if (!Number.isFinite(v) || v <= 0) return 0;
+  return Math.max(0, Math.min(1, v));
+}
+
+function targetBgmVolume() {
+  return readMusicLevel() * BGM_GAIN;
+}
+
+function targetSfxVolume() {
+  return readSfxLevel() * SFX_GAIN;
 }
 
 function unhookGestureRetry() {
@@ -172,12 +188,14 @@ export function stopBgm() {
 }
 
 function tone(freq, start, dur, type = 'square', gain = 0.12) {
+  const level = readSfxLevel();
+  if (level <= 0) return;
   const t = ctx.currentTime + start;
   const o = ctx.createOscillator();
   const g = ctx.createGain();
   o.type = type;
   o.frequency.value = freq;
-  g.gain.setValueAtTime(gain * S.volume, t);
+  g.gain.setValueAtTime(gain * level, t);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g).connect(ctx.destination);
   o.start(t);
@@ -198,8 +216,8 @@ const FALLBACK_SOUNDS = {
 };
 
 export function sfx(name) {
-  const vol = Number(S.volume);
-  if (!S.sfx || !Number.isFinite(vol) || vol <= 0) return;
+  const vol = targetSfxVolume();
+  if (vol <= 0) return;
 
   // 1. Prefer decoded Web Audio buffer for crisp, zero-latency overlapping SFX
   const buffer = sfxBuffers.get(name);
@@ -209,7 +227,7 @@ export function sfx(name) {
       const source = ctx.createBufferSource();
       const gain = ctx.createGain();
       source.buffer = buffer;
-      gain.gain.value = Math.max(0, Math.min(1, vol * SFX_GAIN));
+      gain.gain.value = vol;
       source.connect(gain).connect(ctx.destination);
       source.start(0);
       return;
@@ -222,7 +240,7 @@ export function sfx(name) {
     try {
       const base = sfxElements.get(name);
       const el = base ? base.cloneNode() : new Audio(src);
-      el.volume = Math.max(0, Math.min(1, vol * SFX_GAIN));
+      el.volume = vol;
       const p = el.play();
       if (p && typeof p.catch === 'function') p.catch(() => {});
       return;
