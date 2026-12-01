@@ -1,7 +1,6 @@
 // Presentation Layer: Menu, Auth, Gamemode, Settings & Customize navigation controller.
 // Depends ONLY on Domain/Presentation modules and injected Application services / ports.
 // Zero direct Firebase, Firestore, localStorage, or WebAudio imports.
-import { VERSION } from '../domain/data.js?v=30';
 import { bindViewportResize, setupFullscreenButton, setupRotateOverlay } from './layout.js?v=13';
 import { BGM_TRACKS } from './assets.js?v=4';
 import { createCustomizeUI } from './customize.js?v=9';
@@ -253,7 +252,6 @@ export function startMenuController({ authService, settingsStore, audio }) {
   syncSliderTrack(musicSlider, initMusicPct);
   sfxSlider.value = initSfxPct;
   syncSliderTrack(sfxSlider, initSfxPct);
-  $('version-text').textContent = `v${VERSION}`;
 
   musicSlider.oninput = (e) => {
     const pct = Number(e.target.value);

@@ -571,7 +571,7 @@ body.bg-gamemode #stage {
   font-size: 13px;
   color: #3b2a1e;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
 }
 
 button,
