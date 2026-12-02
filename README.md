@@ -1,13 +1,31 @@
 <div align="center">
 
-<img src="./assets/TsuperHeroIcon.png" alt="TsuperHero Icon" width="128" height="128" />
+<img src="./assets/TsuperHeroIcon.png" alt="TsuperHero Icon" width="120" height="120" />
 
-# TsuperHero
+```text
+               ||                                    ||
+   .===========[]====================================[]===========.
+   |   ████████╗███████╗██╗   ██╗██████╗ ███████╗██████╗          |
+   |   ╚══██╔══╝██╔════╝██║   ██║██╔══██╗██╔════╝██╔══██╗         |
+   |      ██║   ███████╗██║   ██║██████╔╝█████╗  ██████╔╝         |
+   |      ██║   ╚════██║██║   ██║██╔═══╝ ██╔══╝  ██╔══██╗         |
+   |      ██║   ███████║╚██████╔╝██║     ███████╗██║  ██║         |
+   |      ╚═╝   ╚══════╝ ╚═════╝ ╚═╝     ╚══════╝╚═╝  ╚═╝         |
+   |             ██╗  ██╗███████╗██████╗  ██████╗                 |
+   |             ██║  ██║██╔════╝██╔══██╗██╔═══██╗                |
+   |             ███████║█████╗  ██████╔╝██║   ██║                |
+   |             ██╔══██║██╔══╝  ██╔══██╗██║   ██║                |
+   |             ██║  ██║███████╗██║  ██║╚██████╔╝                |
+   |             ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝ ╚═════╝                 |
+   '=============================================================='
+
+```
 
 **A Filipino Jeepney Driver-POV Pixel-Art Educational Math Game**
 
 *Master Philippine money, everyday commuter lingo, and mental change-making — one jeepney ride at a time.*
 
+[![Play Live](https://img.shields.io/badge/Play%20Live-GitHub%20Pages-EF4444?style=for-the-badge&logo=githubpages&logoColor=white)](https://thenaur.github.io/TsuperHero/)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
@@ -19,7 +37,7 @@
   <a href="#-description--project-overview">Overview</a> •
   <a href="#-program-structure">Program Structure</a> •
   <a href="#-how-to-run-the-program">How to Run</a> •
-  <a href="#-sample-output">Sample Output</a> •
+  <a href="#-sample-output--live-gifs">Sample Output & GIFs</a> •
   <a href="#-future-enhancements">Future Enhancements</a> •
   <a href="#-references">References</a> •
   <a href="#-authors-and-acknowledgment">Authors</a>
@@ -120,6 +138,28 @@ TsuperHero/
     └── progress.test.js                 # Progression & two-tier customization unlock tests
 ```
 
+```text
++----------------------------------------------------------------------+
+|  RING 4 — COMPOSITION ROOTS (js/composition/)                        |
+|   menu-app.js, game-app.js  (wires Adapters -> Services -> UI)       |
+|  +----------------------------------------------------------------+  |
+|  |  RING 3 — OUTER ADAPTERS & PRESENTATION                        |  |
+|  |   Infra: firebase-*, settings-store, web-audio                 |  |
+|  |   UI:    html/*, css/*, play, customize, tutorial, layout      |  |
+|  |  +----------------------------------------------------------+  |  |
+|  |  |  RING 2 — APPLICATION CORE (js/application/)             |  |  |
+|  |  |   session (Run), auth-service, progress-service, emitter |  |  |
+|  |  |  +----------------------------------------------------+  |  |  |
+|  |  |  |  RING 1 — PURE DOMAIN CORE (js/domain/)            |  |  |  |
+|  |  |  |   data, logic, money, numbers, profile,            |  |  |  |
+|  |  |  |   progress-rules   (100% DOM- & Firebase-free)     |  |  |  |
+|  |  |  +----------------------------------------------------+  |  |  |
+|  |  +----------------------------------------------------------+  |  |
+|  +----------------------------------------------------------------+  |
++----------------------------------------------------------------------+
+                 All dependencies point strictly INWARD ──►
+```
+
 | Onion Ring | Directory | Responsibility | Dependency Rule |
 | :--- | :--- | :--- | :--- |
 | **Ring 1 — Domain** | `js/domain/` | Pure game rules, math & entities | Imports **only** `domain` (zero DOM, storage, or Firebase) |
@@ -167,21 +207,33 @@ Runs all **39 unit and Onion Architecture fitness tests** across `tests/*.test.j
 
 ---
 
-## 🖼️ Sample Output
+## 🖼️ Sample Output & Live GIFs
 
-| Main Menu Screen | Choose Gamemode Screen |
+### Menus & Gameplay
+| Main Menu Screen (Animated) | Choose Gamemode Screen (Animated) |
 | :---: | :---: |
 | <img src="./assets/MainMenuScreen1.gif" alt="TsuperHero Main Menu" width="420" /> | <img src="./assets/ChooseGamemodeScreen1.gif" alt="Choose Gamemode Screen" width="420" /> |
-| **Driver-POV Gameplay (Normal Mode)** | **Jeepney Customization (Fiesta Interior & Night Scenery)** |
+| **Driver-POV Gameplay (Normal Mode)** | **Jeepney Customization (Fiesta Interior)** |
 | <img src="./assets/customization/NormalPreview.png" alt="Gameplay Driver POV" width="420" /> | <img src="./assets/customization/interior/FiestaPreview.png" alt="Fiesta Interior Preview" width="420" /> |
 
+### Animated Road Sceneries (Unlockable in Endless Mode)
+| Default Dusk Road | Morning Scenery (`5,000` Easy) |
+| :---: | :---: |
+| <img src="./assets/RoadLoop.gif" alt="Default Dusk Road Loop" width="420" /> | <img src="./assets/customization/morning/RoadLoopMorning.gif" alt="Morning Road Loop" width="420" /> |
+| **Night Scenery (`6,000` Medium)** | **Dawn Scenery (`7,500` Hard)** |
+| <img src="./assets/customization/night/RoadloopNight.gif" alt="Night Road Loop" width="420" /> | <img src="./assets/customization/dawn/RoadLoopDawn.gif" alt="Dawn Road Loop" width="420" /> |
+
 <details>
-<summary><b>View More Customization Previews (Christmas Interior & Night Scenery)</b></summary>
+<summary><b>✨ View More Unlockable Previews (Interiors, Mirror Decors & Scenery HUDs)</b></summary>
 <br />
 
-| Christmas Jeepney Interior | Night Driving Scenery |
+| Christmas Jeepney Interior | New Year Jeepney Interior |
 | :---: | :---: |
-| <img src="./assets/customization/interior/ChristmasPreview.png" alt="Christmas Interior Preview" width="420" /> | <img src="./assets/customization/night/PreviewNight.png" alt="Night Scenery Preview" width="420" /> |
+| <img src="./assets/customization/interior/ChristmasPreview.png" alt="Christmas Interior Preview" width="420" /> | <img src="./assets/customization/interior/NewYearPreview.png" alt="New Year Interior Preview" width="420" /> |
+| **Fuzzy Dice Decor (`1,000` Easy)** | **Air Freshener Decor (`1,500` Medium)** |
+| <img src="./assets/customization/decor/DicePreview.png" alt="Fuzzy Dice Preview" width="420" /> | <img src="./assets/customization/decor/AirFreshPreview.png" alt="Air Freshener Preview" width="420" /> |
+| **Lily of the Valley Decor (`2,000` Hard)** | **Night & Dawn In-Game Previews** |
+| <img src="./assets/customization/decor/LilyPreview.png" alt="Lily of the Valley Preview" width="420" /> | <img src="./assets/customization/night/PreviewNight.png" alt="Night Scenery Preview" width="420" /> |
 
 </details>
 
@@ -221,3 +273,17 @@ Runs all **39 unit and Onion Architecture fitness tests** across `tests/*.test.j
 ### Acknowledgment
 * Special thanks to our **Web Systems** instructor and classmates for their guidance, feedback, and playtesting throughout development.
 * Inspired by everyday **Filipino jeepney drivers (*tsuper*) and commuters**, whose daily mental math and vibrant street culture brought **TsuperHero** to life.
+
+---
+
+<div align="center">
+
+```text
+          ___________________________
+        _/ [][][]  PARA PO!  [][][]  \___   Thanks for riding TsuperHero!
+       |_________________________________|__|
+         (O)                         (O)
+  =========================================================================
+```
+
+</div>
