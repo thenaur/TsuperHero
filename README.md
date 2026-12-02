@@ -1,9 +1,8 @@
 <div align="center">
 
-<img src="./assets/TsuperHeroIcon.png" alt="TsuperHero Icon" width="120" height="120" />
 
 ```text
-               ||                                    ||
+
    .===========[]====================================[]===========.
    |   ████████╗███████╗██╗   ██╗██████╗ ███████╗██████╗          |
    |   ╚══██╔══╝██╔════╝██║   ██║██╔══██╗██╔════╝██╔══██╗         |
@@ -137,7 +136,8 @@ TsuperHero/
     ├── money.test.js                    # Integer-centavo & Filipino number-word tests
     └── progress.test.js                 # Progression & two-tier customization unlock tests
 ```
-
+<div align="center">
+  
 ```text
 +----------------------------------------------------------------------+
 |  RING 4 — COMPOSITION ROOTS (js/composition/)                        |
@@ -157,8 +157,8 @@ TsuperHero/
 |  |  +----------------------------------------------------------+  |  |
 |  +----------------------------------------------------------------+  |
 +----------------------------------------------------------------------+
-                 All dependencies point strictly INWARD ──►
 ```
+</div>
 
 | Onion Ring | Directory | Responsibility | Dependency Rule |
 | :--- | :--- | :--- | :--- |
@@ -210,17 +210,17 @@ Runs all **39 unit and Onion Architecture fitness tests** across `tests/*.test.j
 ## 🖼️ Sample Output & Live GIFs
 
 ### Menus & Gameplay
-| Main Menu Screen (Animated) | Choose Gamemode Screen (Animated) |
+| Main Menu Screen | Choose Gamemode Screen |
 | :---: | :---: |
 | <img src="./assets/MainMenuScreen1.gif" alt="TsuperHero Main Menu" width="420" /> | <img src="./assets/ChooseGamemodeScreen1.gif" alt="Choose Gamemode Screen" width="420" /> |
 | **Driver-POV Gameplay (Normal Mode)** | **Jeepney Customization (Fiesta Interior)** |
 | <img src="./assets/customization/NormalPreview.png" alt="Gameplay Driver POV" width="420" /> | <img src="./assets/customization/interior/FiestaPreview.png" alt="Fiesta Interior Preview" width="420" /> |
 
 ### Animated Road Sceneries (Unlockable in Endless Mode)
-| Default Dusk Road | Morning Scenery (`5,000` Easy) |
+| Default Dusk Road | Morning Scenery |
 | :---: | :---: |
 | <img src="./assets/RoadLoop.gif" alt="Default Dusk Road Loop" width="420" /> | <img src="./assets/customization/morning/RoadLoopMorning.gif" alt="Morning Road Loop" width="420" /> |
-| **Night Scenery (`6,000` Medium)** | **Dawn Scenery (`7,500` Hard)** |
+| **Night Scenery** | **Dawn Scenery** |
 | <img src="./assets/customization/night/RoadloopNight.gif" alt="Night Road Loop" width="420" /> | <img src="./assets/customization/dawn/RoadLoopDawn.gif" alt="Dawn Road Loop" width="420" /> |
 
 <details>
@@ -230,9 +230,9 @@ Runs all **39 unit and Onion Architecture fitness tests** across `tests/*.test.j
 | Christmas Jeepney Interior | New Year Jeepney Interior |
 | :---: | :---: |
 | <img src="./assets/customization/interior/ChristmasPreview.png" alt="Christmas Interior Preview" width="420" /> | <img src="./assets/customization/interior/NewYearPreview.png" alt="New Year Interior Preview" width="420" /> |
-| **Fuzzy Dice Decor (`1,000` Easy)** | **Air Freshener Decor (`1,500` Medium)** |
+| **Fuzzy Dice Decor** | **Air Freshener Decor** |
 | <img src="./assets/customization/decor/DicePreview.png" alt="Fuzzy Dice Preview" width="420" /> | <img src="./assets/customization/decor/AirFreshPreview.png" alt="Air Freshener Preview" width="420" /> |
-| **Lily of the Valley Decor (`2,000` Hard)** | **Night & Dawn In-Game Previews** |
+| **Lily of the Valley Decor** | **Night & Dawn In-Game Previews** |
 | <img src="./assets/customization/decor/LilyPreview.png" alt="Lily of the Valley Preview" width="420" /> | <img src="./assets/customization/night/PreviewNight.png" alt="Night Scenery Preview" width="420" /> |
 
 </details>
@@ -271,19 +271,7 @@ Runs all **39 unit and Onion Architecture fitness tests** across `tests/*.test.j
 | **Punzalan, Athena Ashley R.** | Creative Director, Pixel-Art Asset Creator, UI/UX Designer, Bug Fixing & Testing |
 
 ### Acknowledgment
-* Special thanks to our **Web Systems** instructor and classmates for their guidance, feedback, and playtesting throughout development.
+* Special thanks to  **Ms. Darlene Opeña**, our Web Systems and Technologies instructor and classmates for their guidance, feedback, and playtesting throughout development.
 * Inspired by everyday **Filipino jeepney drivers (*tsuper*) and commuters**, whose daily mental math and vibrant street culture brought **TsuperHero** to life.
 
 ---
-
-<div align="center">
-
-```text
-          ___________________________
-        _/ [][][]  PARA PO!  [][][]  \___   Thanks for riding TsuperHero!
-       |_________________________________|__|
-         (O)                         (O)
-  =========================================================================
-```
-
-</div>
