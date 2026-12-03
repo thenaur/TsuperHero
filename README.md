@@ -1,28 +1,22 @@
-<div align="center">
-
-
-```text
-
-   .===========[]====================================[]===========.
-   |   ████████╗███████╗██╗   ██╗██████╗ ███████╗██████╗          |
-   |   ╚══██╔══╝██╔════╝██║   ██║██╔══██╗██╔════╝██╔══██╗         |
-   |      ██║   ███████╗██║   ██║██████╔╝█████╗  ██████╔╝         |
-   |      ██║   ╚════██║██║   ██║██╔═══╝ ██╔══╝  ██╔══██╗         |
-   |      ██║   ███████║╚██████╔╝██║     ███████╗██║  ██║         |
-   |      ╚═╝   ╚══════╝ ╚═════╝ ╚═╝     ╚══════╝╚═╝  ╚═╝         |
-   |             ██╗  ██╗███████╗██████╗  ██████╗                 |
-   |             ██║  ██║██╔════╝██╔══██╗██╔═══██╗                |
-   |             ███████║█████╗  ██████╔╝██║   ██║                |
-   |             ██╔══██║██╔══╝  ██╔══██╗██║   ██║                |
-   |             ██║  ██║███████╗██║  ██║╚██████╔╝                |
-   |             ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝ ╚═════╝                 |
-   '=============================================================='
-
-```
-</div>
+<pre align="center">
+.===========[]====================================[]===========.
+|   ████████╗███████╗██╗   ██╗██████╗ ███████╗██████╗          |
+|   ╚══██╔══╝██╔════╝██║   ██║██╔══██╗██╔════╝██╔══██╗         |
+|      ██║   ███████╗██║   ██║██████╔╝█████╗  ██████╔╝         |
+|      ██║   ╚════██║██║   ██║██╔═══╝ ██╔══╝  ██╔══██╗         |
+|      ██║   ███████║╚██████╔╝██║     ███████╗██║  ██║         |
+|      ╚═╝   ╚══════╝ ╚═════╝ ╚═╝     ╚══════╝╚═╝  ╚═╝         |
+|             ██╗  ██╗███████╗██████╗  ██████╗                 |
+|             ██║  ██║██╔════╝██╔══██╗██╔═══██╗                |
+|             ███████║█████╗  ██████╔╝██║   ██║                |
+|             ██╔══██║██╔══╝  ██╔══██╗██║   ██║                |
+|             ██║  ██║███████╗██║  ██║╚██████╔╝                |
+|             ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝ ╚═════╝                 |
+'=============================================================='
+</pre>
 
 <div align="center">
-   
+
 **A Filipino Jeepney Driver-POV Pixel-Art Educational Math Game**
 
 *Master Philippine money, everyday commuter lingo, and mental change-making — one jeepney ride at a time.*
@@ -36,18 +30,20 @@
 ![Build](https://img.shields.io/badge/Build-Zero%20Bundler-8B5CF6?style=for-the-badge)
 
 <p>
-  <a href="#-description--project-overview">Overview</a> •
-  <a href="#-program-structure">Program Structure</a> •
-  <a href="#-how-to-run-the-program">How to Run</a> •
-  <a href="#-sample-output--live-gifs">Sample Output & GIFs</a> •
-  <a href="#-future-enhancements">Future Enhancements</a> •
-  <a href="#-references">References</a> •
-  <a href="#-authors-and-acknowledgment">Authors</a>
+  <a href="#overview">Overview</a> •
+  <a href="#program-structure">Program Structure</a> •
+  <a href="#how-to-run">How to Run</a> •
+  <a href="#sample-output">Sample Output &amp; GIFs</a> •
+  <a href="#future-enhancements">Future Enhancements</a> •
+  <a href="#references">References</a> •
+  <a href="#authors">Authors</a>
 </p>
 
 </div>
 
 ---
+
+<a id="overview"></a>
 
 ## 📖 Description / Project Overview
 
@@ -80,6 +76,8 @@ Handling Philippine currency, computing exact change under time pressure, and un
 * **Kid-Friendly Accounts & Responsive Play:** Simple Nickname + 4-Digit PIN authentication via Firebase Auth & Cloud Firestore (with offline `localStorage` fallback), uniform `16:9` pixel framing, persistent cross-screen fullscreen, and a mobile landscape prompt.
 
 ---
+
+<a id="program-structure"></a>
 
 ## 🗂️ Program Structure
 
@@ -139,14 +137,12 @@ TsuperHero/
     ├── money.test.js                    # Integer-centavo & Filipino number-word tests
     └── progress.test.js                 # Progression & two-tier customization unlock tests
 ```
-<div align="center">
-  
-```text
+<pre align="center">
 +----------------------------------------------------------------------+
 |  RING 4 — COMPOSITION ROOTS (js/composition/)                        |
-|   menu-app.js, game-app.js  (wires Adapters -> Services -> UI)       |
+|   menu-app.js, game-app.js  (wires Adapters -&gt; Services -&gt; UI)       |
 |  +----------------------------------------------------------------+  |
-|  |  RING 3 — OUTER ADAPTERS & PRESENTATION                        |  |
+|  |  RING 3 — OUTER ADAPTERS &amp; PRESENTATION                        |  |
 |  |   Infra: firebase-*, settings-store, web-audio                 |  |
 |  |   UI:    html/*, css/*, play, customize, tutorial, layout      |  |
 |  |  +----------------------------------------------------------+  |  |
@@ -155,13 +151,12 @@ TsuperHero/
 |  |  |  +----------------------------------------------------+  |  |  |
 |  |  |  |  RING 1 — PURE DOMAIN CORE (js/domain/)            |  |  |  |
 |  |  |  |   data, logic, money, numbers, profile,            |  |  |  |
-|  |  |  |   progress-rules   (100% DOM- & Firebase-free)     |  |  |  |
+|  |  |  |   progress-rules   (100% DOM- &amp; Firebase-free)     |  |  |  |
 |  |  |  +----------------------------------------------------+  |  |  |
 |  |  +----------------------------------------------------------+  |  |
 |  +----------------------------------------------------------------+  |
 +----------------------------------------------------------------------+
-```
-</div>
+</pre>
 
 | Onion Ring | Directory | Responsibility | Dependency Rule |
 | :--- | :--- | :--- | :--- |
@@ -171,6 +166,8 @@ TsuperHero/
 | **Ring 4 — Composition** | `js/composition/` | Entry-point wiring | Connects concrete adapters into services & UI |
 
 ---
+
+<a id="how-to-run"></a>
 
 ## 🚀 How to Run the Program
 
@@ -210,6 +207,8 @@ Runs all **39 unit and Onion Architecture fitness tests** across `tests/*.test.j
 
 ---
 
+<a id="sample-output"></a>
+
 ## 🖼️ Sample Output & Live GIFs
 
 ### Menus & Gameplay
@@ -242,6 +241,8 @@ Runs all **39 unit and Onion Architecture fitness tests** across `tests/*.test.j
 
 ---
 
+<a id="future-enhancements"></a>
+
 ## 🔮 Future Enhancements
 
 * **Voice-Acted Commuter Lines:** Add authentic Filipino voice clips for passenger callouts (*"Bayad po!"*, *"Magkano po?"*, *"Para po!"*, and *"Salamat po!"*) to further support auditory learners.
@@ -251,6 +252,8 @@ Runs all **39 unit and Onion Architecture fitness tests** across `tests/*.test.j
 * **Progressive Web App (PWA) Support:** Add a service worker and web manifest so students can install and play TsuperHero fully offline on tablets and phones.
 
 ---
+
+<a id="references"></a>
 
 ## 📚 References
 
@@ -263,6 +266,8 @@ Runs all **39 unit and Onion Architecture fitness tests** across `tests/*.test.j
 * Jeffrey Palermo — *The Onion Architecture* — Architectural pattern guiding the 4-ring modular design.
 
 ---
+
+<a id="authors"></a>
 
 ## 👥 Authors and Acknowledgment
 
