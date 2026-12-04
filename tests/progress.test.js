@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { defaultProfile, normalizeProfile } from '../js/domain/profile.js';
+import { defaultProfile, normalizeProfile, mergeProfiles, profilesEqual } from '../js/domain/profile.js';
 import { CUSTOM, CUSTOM_CATEGORY_META } from '../js/domain/data.js';
 import {
   starsFor,
@@ -179,4 +179,50 @@ test('old saves missing fields are filled in', () => {
   assert.equal(p.tutorialDone, false);
   assert.deepEqual(p.unlocked, []);
   assert.deepEqual(p.equipped, { decor: null, interior: null, scenery: null });
+});
+
+test('mergeProfiles reconciles offline and cloud saves without losing progress from either device', () => {
+  const cloud = {
+    nickname: 'ana',
+    levelsCompleted: 1,
+    tutorialDone: true,
+    endlessUnlocked: false,
+    bestScore: { easy: 1500, medium: 0, hard: 0 },
+    stars: 1,
+    unlocked: ['decor-dice'],
+    equipped: { decor: 'decor-dice', interior: null, scenery: null },
+  };
+  const offlineLocal = {
+    nickname: 'ana',
+    levelsCompleted: 3,
+    tutorialDone: true,
+    endlessUnlocked: true,
+    bestScore: { easy: 1000, medium: 3500, hard: 2000 },
+    stars: 2,
+    unlocked: ['decor-dice', 'decor-freshener', 'decor-lily', 'interior-christmas'],
+    equipped: { decor: null, interior: 'interior-christmas', scenery: null },
+  };
+
+  // Multi-device reconnect: takes max of every progress field and preserves cloud equipped when local not dirty
+  const merged = mergeProfiles(cloud, offlineLocal, 'ana');
+  assert.equal(merged.levelsCompleted, 3);
+  assert.equal(merged.endlessUnlocked, true);
+  assert.equal(merged.tutorialDone, true);
+  assert.deepEqual(merged.bestScore, { easy: 1500, medium: 3500, hard: 2000 });
+  assert.equal(merged.stars, 2);
+  assert.equal(merged.equipped.decor, 'decor-dice');
+  assert.equal(merged.equipped.interior, 'interior-christmas');
+  // Strictly keeps the 8 Firestore-allowed profile keys (zero extra fields)
+  assert.deepEqual(
+    Object.keys(merged).sort(),
+    ['bestScore', 'endlessUnlocked', 'equipped', 'levelsCompleted', 'nickname', 'stars', 'tutorialDone', 'unlocked']
+  );
+
+  // Dirty offline edit (unequipped decor offline) is preserved when preferLocalEquipped=true
+  const dirtyMerged = mergeProfiles(cloud, offlineLocal, 'ana', { preferLocalEquipped: true });
+  assert.equal(dirtyMerged.equipped.decor, null);
+  assert.equal(dirtyMerged.equipped.interior, 'interior-christmas');
+
+  // Idempotent: merging a profile with itself produces an equal profile
+  assert.equal(profilesEqual(merged, mergeProfiles(merged, merged, 'ana')), true);
 });

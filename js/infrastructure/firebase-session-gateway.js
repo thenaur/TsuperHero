@@ -1,7 +1,7 @@
 // Infrastructure Layer: Resilient SessionGateway adapter for gameplay.
 // Loads Firebase dynamically with a timeout so offline / unconfigured environments
 // fall back cleanly to Guest Mode (or active local session) without blocking play.
-import { defaultProfile } from '../domain/profile.js?v=1';
+import { defaultProfile } from '../domain/profile.js?v=2';
 
 const FIREBASE = 'https://www.gstatic.com/firebasejs/10.12.2/';
 const ACTIVE_LOCAL_UID_KEY = 'tsuperhero.activeLocalUid';
@@ -30,7 +30,7 @@ export function createFirebaseSessionGateway() {
         const unsub = onAuthStateChanged(cfg.auth, (u) => { finish(u); setTimeout(() => unsub(), 0); });
       });
 
-      const repoMod = await import('./firebase-profile-repo.js?v=1');
+      const repoMod = await import('./firebase-profile-repo.js?v=2');
       profileRepo = repoMod.createFirebaseProfileRepo();
 
       if (!user) {
@@ -57,7 +57,7 @@ export function createFirebaseSessionGateway() {
 
   async function saveProfile(uid, profile) {
     if (!profileRepo) {
-      const repoMod = await import('./firebase-profile-repo.js?v=1');
+      const repoMod = await import('./firebase-profile-repo.js?v=2');
       profileRepo = repoMod.createFirebaseProfileRepo();
     }
     await Promise.race([
