@@ -103,7 +103,7 @@ export const STAGES = {
     centavos: false, mult: 1, legSeconds: 40, patienceSec: 24, next: 'level3',
   },
   level3: {
-    id: 'level3', name: 'Level 3', route: ROUTES.level3, lives: 3, hints: 0, passengers: 12,
+    id: 'level3', name: 'Level 3', route: ROUTES.level3, lives: 3, hints: 3, passengers: 12,
     maxGroup: 3, pay: 'bills', bills: [2000, 5000, 10000, 20000], vocab: VOCAB_L2, qProb: 0.3,
     centavos: false, mult: 1, legSeconds: 36, patienceSec: 21, next: null,
   },
