@@ -1,6 +1,6 @@
 // Domain Layer: Pure game rules: fares, passengers, payments, fare questions, scoring, route jumbling.
 // Zero external dependencies (no DOM, no Firebase, no storage).
-import { MAX_PAYMENT, SCORING } from './data.js?v=30';
+import { MAX_PAYMENT, SCORING } from './data.js?v=31';
 import { toCentavos } from './money.js?v=18';
 
 /** Small seedable random generator, so tests are repeatable. */

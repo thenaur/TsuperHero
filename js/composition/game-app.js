@@ -1,14 +1,14 @@
 // Composition Root (Outermost Ring): Bootstraps html/game.html.
 // Wires concrete Infrastructure adapters into Application services and Presentation views.
-import { STAGES, LEVEL_ORDER, getStage } from '../domain/data.js?v=30';
+import { STAGES, LEVEL_ORDER, getStage } from '../domain/data.js?v=31';
 import { Emitter } from '../application/emitter.js?v=1';
-import { createProgressService } from '../application/progress-service.js?v=2';
+import { createProgressService } from '../application/progress-service.js?v=3';
 import { createFirebaseSessionGateway } from '../infrastructure/firebase-session-gateway.js?v=1';
 import { createLocalSettingsStore } from '../infrastructure/settings-store.js?v=2';
 import { createWebAudioAdapter } from '../infrastructure/web-audio.js?v=5';
 import { SFX_TRACKS } from '../presentation/assets.js?v=4';
 import { bindViewportResize, setupFullscreenButton, setupRotateOverlay } from '../presentation/layout.js?v=13';
-import { Play, setAnimationsFrozen } from '../presentation/play.js?v=41';
+import { Play, setAnimationsFrozen } from '../presentation/play.js?v=42';
 import { TutorialGuide } from '../presentation/tutorial.js?v=25';
 
 const $ = (id) => document.getElementById(id);

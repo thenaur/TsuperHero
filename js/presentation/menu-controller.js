@@ -3,7 +3,7 @@
 // Zero direct Firebase, Firestore, localStorage, or WebAudio imports.
 import { bindViewportResize, setupFullscreenButton, setupRotateOverlay } from './layout.js?v=13';
 import { BGM_TRACKS } from './assets.js?v=4';
-import { createCustomizeUI } from './customize.js?v=9';
+import { createCustomizeUI } from './customize.js?v=10';
 
 const $ = (id) => document.getElementById(id);
 const SECTIONS = ['sec-startup', 'sec-login', 'sec-signup', 'sec-mainmenu', 'sec-gamemode', 'sec-customize'];

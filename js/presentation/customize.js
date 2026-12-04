@@ -1,7 +1,7 @@
 // Presentation Layer: Customization screen UI controller.
 // Depends ONLY on Domain rules, Presentation asset catalog, and injected callbacks/audio.
 // Zero direct Infrastructure (Firebase/localStorage/WebAudio) imports.
-import { CUSTOM, CUSTOM_CATEGORY_META } from '../domain/data.js?v=30';
+import { CUSTOM, CUSTOM_CATEGORY_META } from '../domain/data.js?v=31';
 import {
   highestEndlessScore,
   isCategoryUnlocked,
@@ -11,7 +11,7 @@ import {
   isItemUnlocked,
   findCustomItem,
   equipCustomization,
-} from '../domain/progress-rules.js?v=30';
+} from '../domain/progress-rules.js?v=31';
 import { CUSTOM_PREVIEW_NORMAL, LOCK_ICON_SRC, getCustomAssets } from './assets.js?v=4';
 
 const $ = (id) => document.getElementById(id);
