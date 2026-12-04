@@ -6,12 +6,12 @@
 //   3. Time bar snaps pixel-by-pixel and shifts Green -> Yellow -> Red as time runs out.
 //   4. Reaching a stop fades to black, shows the stop landmark + "THANK YOU PO!",
 //      then fades to black and resumes (or switches to Day 2/3/... in Endless Mode).
-import { DENOMS, HINT_MS, COUNT_WORDS, WORDLIST_ALL } from '../domain/data.js?v=30';
-import { fareOf } from '../domain/logic.js?v=27';
+import { DENOMS, HINT_MS, COUNT_WORDS, WORDLIST_ALL } from '../domain/data.js?v=31';
+import { fareOf } from '../domain/logic.js?v=28';
 import { formatAmount, formatPeso } from '../domain/money.js?v=18';
 import { pesoWord, amountWord, capitalize } from '../domain/numbers.js?v=1';
-import { findCustomItem, isItemUnlocked } from '../domain/progress-rules.js?v=30';
-import { createRun } from '../application/session.js?v=27';
+import { findCustomItem, isItemUnlocked } from '../domain/progress-rules.js?v=31';
+import { createRun } from '../application/session.js?v=28';
 import {
   DEFAULT_ROAD_LOOP_SRC,
   DEFAULT_INTERIOR_SRC,
@@ -311,8 +311,9 @@ export class Play {
 
   isMenuPaused() {
     const m = $('modal-menu');
+    const c = $('resume-countdown');
     const r = $('rotate-overlay');
-    return !!((m && !m.hidden) || (r && !r.hidden));
+    return !!((m && !m.hidden) || (c && !c.hidden) || (r && !r.hidden));
   }
 
   end() {

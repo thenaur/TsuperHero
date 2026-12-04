@@ -313,7 +313,7 @@ test('centavo coin is only accepted on Hard', () => {
   assert.equal(hard.addMoney(25), 25);
 });
 
-test('hints: limited per level, none in Level 3', () => {
+test('hints: 3 per Normal level (Levels 1-3), none in Endless Mode', () => {
   const run = createRun(STAGES.level1, { rng: mulberry32(11) });
   run.start();
   let used = 0;
@@ -327,7 +327,9 @@ test('hints: limited per level, none in Level 3', () => {
   }
   assert.ok(used <= 3);
   const l3 = createRun(STAGES.level3);
-  assert.equal(l3.hintsLeft, 0);
+  assert.equal(l3.hintsLeft, 3);
+  const endless = createRun(getStage('endless-easy'));
+  assert.equal(endless.hintsLeft, 0);
 });
 
 test('origin stop and passed stops can never be picked as a passenger destination', () => {
