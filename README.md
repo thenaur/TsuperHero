@@ -279,7 +279,6 @@ Runs all **39 unit and Onion Architecture fitness tests** across `tests/*.test.j
 | **Punzalan, Athena Ashley R.** | Creative Director, Pixel-Art Asset Creator, UI/UX Designer, Bug Fixing & Testing |
 
 ### Acknowledgment
-* Special thanks to  **Ms. Darlene Opeña**, our Web Systems and Technologies instructor and classmates for their guidance, feedback, and playtesting throughout development.
-* Inspired by everyday **Filipino jeepney drivers (*tsuper*) and commuters**, whose daily mental math and vibrant street culture brought **TsuperHero** to life.
+* Special thanks to  **Ms. Darlene B. Opena**, our Web Systems and Technologies instructor for her guidance and to our classmates for their feedback and playtesting throughout development.
 
 ---
