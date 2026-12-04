@@ -311,8 +311,9 @@ export class Play {
 
   isMenuPaused() {
     const m = $('modal-menu');
+    const c = $('resume-countdown');
     const r = $('rotate-overlay');
-    return !!((m && !m.hidden) || (r && !r.hidden));
+    return !!((m && !m.hidden) || (c && !c.hidden) || (r && !r.hidden));
   }
 
   end() {

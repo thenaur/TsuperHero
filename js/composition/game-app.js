@@ -8,7 +8,7 @@ import { createLocalSettingsStore } from '../infrastructure/settings-store.js?v=
 import { createWebAudioAdapter } from '../infrastructure/web-audio.js?v=5';
 import { SFX_TRACKS } from '../presentation/assets.js?v=4';
 import { bindViewportResize, setupFullscreenButton, setupRotateOverlay } from '../presentation/layout.js?v=13';
-import { Play, setAnimationsFrozen } from '../presentation/play.js?v=40';
+import { Play, setAnimationsFrozen } from '../presentation/play.js?v=41';
 import { TutorialGuide } from '../presentation/tutorial.js?v=25';
 
 const $ = (id) => document.getElementById(id);
@@ -19,8 +19,40 @@ const audio = createWebAudioAdapter(SFX_TRACKS);
 
 let currentPlay = null;
 let currentGuide = null;
+let resumeTimer = null;
+let pauseCooldownUntil = 0;
+const PAUSE_COOLDOWN_MS = 1200;
 const settings = settingsStore.load();
 audio.setSettings(settings);
+
+function isEndlessMode() {
+  return !!currentPlay?.run?.endless;
+}
+
+function setPauseShield(active) {
+  const stageEl = $('stage');
+  const menuEl = $('modal-menu');
+  if (active && currentPlay?.panel) {
+    currentPlay.setDrawer(null, false);
+  }
+  if (stageEl) {
+    stageEl.classList.toggle('pause-shielded', !!active);
+  }
+  if (menuEl) {
+    menuEl.classList.toggle('endless-shield', !!active);
+  }
+}
+
+function cancelResumeCountdown() {
+  if (resumeTimer) {
+    clearTimeout(resumeTimer);
+    resumeTimer = null;
+  }
+  const overlay = $('resume-countdown');
+  if (overlay) overlay.hidden = true;
+  const menuBtn = $('btn-menu');
+  if (menuBtn) menuBtn.disabled = false;
+}
 
 const unlockAudio = () => audio.unlock();
 window.addEventListener('pointerdown', unlockAudio, { once: true });
@@ -28,13 +60,22 @@ window.addEventListener('keydown', unlockAudio, { once: true });
 const syncRotate = setupRotateOverlay({
   onToggle: (blocked) => {
     const menuOpen = !$('modal-menu')?.hidden;
-    setAnimationsFrozen(blocked || menuOpen);
+    const countdownOpen = !$('resume-countdown')?.hidden;
+    if (blocked && isEndlessMode()) {
+      setPauseShield(true);
+    } else if (!blocked && !menuOpen && !countdownOpen) {
+      setPauseShield(false);
+    }
+    setAnimationsFrozen(blocked || menuOpen || countdownOpen);
   },
 });
 bindViewportResize(syncRotate);
 setupFullscreenButton();
 
 function startStage(stageId) {
+  cancelResumeCountdown();
+  setPauseShield(false);
+  pauseCooldownUntil = 0;
   if (currentGuide) { currentGuide.stop(); currentGuide = null; }
   if (currentPlay) { currentPlay.destroy(); currentPlay = null; }
 
@@ -78,6 +119,8 @@ function startStage(stageId) {
 }
 
 async function handleStageEnd(summary) {
+  cancelResumeCountdown();
+  setPauseShield(false);
   if (currentGuide) { currentGuide.stop(); currentGuide = null; }
 
   const title = $('pg-title');
@@ -141,16 +184,72 @@ async function handleStageEnd(summary) {
   $('modal-postgame').hidden = false;
 }
 
-// Menu & settings bindings
+// Menu & settings bindings (with anti-pause-exploit shield + 3-2-1 resume countdown on timed stages)
+function startResumeCountdown() {
+  cancelResumeCountdown();
+  const overlay = $('resume-countdown');
+  const numEl = $('resume-countdown-num');
+  const menuBtn = $('btn-menu');
+  if (!overlay || !numEl) {
+    setPauseShield(false);
+    setAnimationsFrozen(false);
+    return;
+  }
+
+  let remaining = 3;
+  if (menuBtn) menuBtn.disabled = true;
+  setPauseShield(true);
+  setAnimationsFrozen(true);
+  overlay.hidden = false;
+
+  const step = () => {
+    numEl.textContent = String(remaining);
+    numEl.classList.remove('tick-pop');
+    void numEl.offsetWidth;
+    numEl.classList.add('tick-pop');
+    audio.sfx('tap');
+
+    if (remaining <= 1) {
+      resumeTimer = setTimeout(() => {
+        resumeTimer = null;
+        overlay.hidden = true;
+        if (menuBtn) menuBtn.disabled = false;
+        pauseCooldownUntil = Date.now() + PAUSE_COOLDOWN_MS;
+        setPauseShield(false);
+        const rotateBlocked = !$('rotate-overlay')?.hidden;
+        setAnimationsFrozen(rotateBlocked);
+        audio.sfx('hint');
+      }, 1000);
+      return;
+    }
+
+    remaining -= 1;
+    resumeTimer = setTimeout(step, 1000);
+  };
+
+  step();
+}
+
 $('btn-menu').onclick = () => {
+  if (!$('resume-countdown')?.hidden) return;
+  const endless = isEndlessMode();
+  if (endless && Date.now() < pauseCooldownUntil) return;
   audio.sfx('tap');
+  if (endless) setPauseShield(true);
   setAnimationsFrozen(true);
   $('modal-menu').hidden = false;
 };
+
 $('menu-close').onclick = () => {
-  audio.sfx('tap');
   $('modal-menu').hidden = true;
-  setAnimationsFrozen(false);
+  if (isEndlessMode()) {
+    startResumeCountdown();
+    return;
+  }
+  audio.sfx('tap');
+  setPauseShield(false);
+  const rotateBlocked = !$('rotate-overlay')?.hidden;
+  setAnimationsFrozen(rotateBlocked);
 };
 $('pg-menu').onclick = () => {
   audio.sfx('tap');
