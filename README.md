@@ -275,7 +275,7 @@ Runs all **39 unit and Onion Architecture fitness tests** across `tests/*.test.j
 | Member | Roles & Contributions |
 | :--- | :--- |
 | **Macatangay, Alwyn Kent M.** | Quality Assurance, UI/UX Polish, Audio Integration, Bug Fixing & Game Testing |
-| **Pasia, Rheman E.** | Game Logic, System Architecture & Project Planning |
+| **Pasia, Rheman E.** | Game Logic, System Architecture, Project Planning, Bug Fixing & Testing |
 | **Punzalan, Athena Ashley R.** | Creative Director, Pixel-Art Asset Creator, UI/UX Designer, Bug Fixing & Testing |
 
 ### Acknowledgment
