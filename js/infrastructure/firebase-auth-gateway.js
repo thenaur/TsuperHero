@@ -133,10 +133,12 @@ export function createFirebaseAuthGateway() {
             const nick = (user.email || '').split('@')[0] || 'player';
             const profile = await profileRepo.loadProfile(user.uid, nick);
             callback({ uid: user.uid, profile });
+            return;
           } catch (e) {
             console.warn('Could not restore session:', e);
+            callback(null);
+            return;
           }
-          return;
         }
         try {
           const localUid = sessionStorage.getItem(ACTIVE_LOCAL_UID_KEY);
@@ -144,8 +146,10 @@ export function createFirebaseAuthGateway() {
             const nick = localUid.replace(/^local-/, '') || 'player';
             const profile = await profileRepo.loadProfile(localUid, nick);
             callback({ uid: localUid, profile, offline: true });
+            return;
           }
         } catch {}
+        callback(null);
       });
     },
   };
