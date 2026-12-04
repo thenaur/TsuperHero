@@ -3,37 +3,103 @@ export const STAGE_W = 1280;
 export const STAGE_H = 720;
 let scaleX = 1;
 let scaleY = 1;
+let lastNormalViewport = null;
+let lastFocusedInput = null;
 
-function getViewportSize() {
+function isTextInput(el) {
+  if (!el) return false;
+  if (el.tagName === 'TEXTAREA') return true;
+  if (el.tagName !== 'INPUT') return false;
+  const nonText = new Set(['range', 'checkbox', 'radio', 'button', 'submit', 'reset', 'file', 'color']);
+  return !nonText.has((el.type || 'text').toLowerCase());
+}
+
+function getElementCenterStageY(el, stage) {
+  if (!el || !stage || !stage.contains(el)) return null;
+  let y = el.offsetTop + el.offsetHeight / 2;
+  let parent = el.offsetParent;
+  while (parent && parent !== stage) {
+    y += parent.offsetTop;
+    parent = parent.offsetParent;
+  }
+  return parent === stage ? y : null;
+}
+
+function getRawVisibleViewport() {
   const vv = window.visualViewport;
-  const typingInInput = document.activeElement?.tagName === 'INPUT';
   const vw = vv?.width || window.innerWidth;
-  // Avoid crushing the stage when mobile soft keyboard opens while typing in Login/Sign-Up
-  const vh = typingInInput ? window.innerHeight : (vv?.height || window.innerHeight);
+  const vh = vv?.height || window.innerHeight;
   return { vw, vh };
+}
+
+function getLayoutMetrics() {
+  const { vw: visW, vh: visH } = getRawVisibleViewport();
+  const isCoarse = Boolean(window.matchMedia?.('(pointer: coarse)')?.matches);
+  const activeInput = isTextInput(document.activeElement) ? document.activeElement : null;
+  if (activeInput) lastFocusedInput = activeInput;
+
+  const sameWidth = lastNormalViewport && Math.abs(visW - lastNormalViewport.vw) < 60;
+  const heightDropped = lastNormalViewport && visH < lastNormalViewport.vh * (activeInput ? 0.92 : 0.75);
+  const keyboardOpen = Boolean(isCoarse && sameWidth && heightDropped);
+
+  if (!keyboardOpen) {
+    lastNormalViewport = { vw: visW, vh: visH };
+    if (!activeInput) lastFocusedInput = null;
+  }
+
+  const base = keyboardOpen ? lastNormalViewport : { vw: visW, vh: visH };
+  return {
+    vw: base.vw,
+    vh: base.vh,
+    visW,
+    visH,
+    keyboardOpen,
+    focusedInput: activeInput || (keyboardOpen ? lastFocusedInput : null),
+  };
 }
 
 export function fitStage() {
   const stage = document.getElementById('stage');
   if (!stage) return;
-  const { vw, vh } = getViewportSize();
+  const { vw, vh, visW, visH, keyboardOpen, focusedInput } = getLayoutMetrics();
   const scale = Math.min(vw / STAGE_W, vh / STAGE_H) || 1;
   scaleX = scale;
   scaleY = scale;
-  const offsetX = Math.floor((vw - STAGE_W * scale) / 2);
-  const offsetY = Math.floor((vh - STAGE_H * scale) / 2);
+  const offsetX = Math.floor((visW - STAGE_W * scale) / 2);
+  let offsetY = Math.floor((vh - STAGE_H * scale) / 2);
+
+  if (keyboardOpen) {
+    if (window.scrollX || window.scrollY) window.scrollTo(0, 0);
+    const inputCenterY = getElementCenterStageY(focusedInput, stage);
+    if (inputCenterY !== null) {
+      const scaledStageH = STAGE_H * scale;
+      const desiredY = Math.round(visH / 2 - inputCenterY * scale);
+      const minOffsetY = Math.floor(visH - scaledStageH);
+      offsetY = Math.max(minOffsetY, Math.min(0, desiredY));
+    }
+  }
+
   stage.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
 }
 
-/** Binds window, orientation, and visualViewport resize events to keep the stage centered on mobile. */
+/** Binds window, orientation, focus, and visualViewport resize events to keep the stage centered on mobile. */
 export function bindViewportResize(onResize) {
+  let focusTimer = null;
   const handler = () => {
     fitStage();
     onResize?.();
   };
+  const onFocusChange = () => {
+    handler();
+    clearTimeout(focusTimer);
+    focusTimer = setTimeout(handler, 120);
+  };
   window.addEventListener('resize', handler);
   window.addEventListener('orientationchange', handler);
   window.visualViewport?.addEventListener('resize', handler);
+  window.visualViewport?.addEventListener('scroll', handler);
+  document.addEventListener('focusin', onFocusChange);
+  document.addEventListener('focusout', onFocusChange);
   handler();
   return handler;
 }
@@ -48,7 +114,7 @@ export function setupRotateOverlay({ overlayId = 'rotate-overlay', dismissId = '
 
   const isMobilePortrait = () => {
     const coarse = window.matchMedia?.('(pointer: coarse)')?.matches;
-    const { vw, vh } = getViewportSize();
+    const { vw, vh } = getLayoutMetrics();
     return Boolean(coarse && vh > vw && vw <= 900);
   };
 

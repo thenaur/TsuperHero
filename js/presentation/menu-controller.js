@@ -1,7 +1,7 @@
 // Presentation Layer: Menu, Auth, Gamemode, Settings & Customize navigation controller.
 // Depends ONLY on Domain/Presentation modules and injected Application services / ports.
 // Zero direct Firebase, Firestore, localStorage, or WebAudio imports.
-import { bindViewportResize, setupFullscreenButton, setupRotateOverlay } from './layout.js?v=13';
+import { bindViewportResize, setupFullscreenButton, setupRotateOverlay } from './layout.js?v=14';
 import { BGM_TRACKS } from './assets.js?v=4';
 import { createCustomizeUI } from './customize.js?v=10';
 
