@@ -7,7 +7,7 @@ import { createFirebaseSessionGateway } from '../infrastructure/firebase-session
 import { createLocalSettingsStore } from '../infrastructure/settings-store.js?v=2';
 import { createWebAudioAdapter } from '../infrastructure/web-audio.js?v=5';
 import { SFX_TRACKS } from '../presentation/assets.js?v=4';
-import { bindViewportResize, setupFullscreenButton, setupRotateOverlay } from '../presentation/layout.js?v=13';
+import { bindViewportResize, setupFullscreenButton, setupRotateOverlay } from '../presentation/layout.js?v=14';
 import { Play, setAnimationsFrozen } from '../presentation/play.js?v=42';
 import { TutorialGuide } from '../presentation/tutorial.js?v=25';
 
