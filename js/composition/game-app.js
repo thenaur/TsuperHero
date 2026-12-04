@@ -3,7 +3,7 @@
 import { STAGES, LEVEL_ORDER, getStage } from '../domain/data.js?v=31';
 import { Emitter } from '../application/emitter.js?v=1';
 import { createProgressService } from '../application/progress-service.js?v=3';
-import { createFirebaseSessionGateway } from '../infrastructure/firebase-session-gateway.js?v=1';
+import { createFirebaseSessionGateway } from '../infrastructure/firebase-session-gateway.js?v=2';
 import { createLocalSettingsStore } from '../infrastructure/settings-store.js?v=2';
 import { createWebAudioAdapter } from '../infrastructure/web-audio.js?v=5';
 import { SFX_TRACKS } from '../presentation/assets.js?v=4';
