@@ -12,6 +12,10 @@ const DIFF_KEYS = ['easy', 'medium', 'hard'];
 const DIFF_LABELS = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
 
 export function startMenuController({ authService, settingsStore, audio }) {
+  const urlSection = new URLSearchParams(location.search).get('section');
+  const hasReturnSection = urlSection === 'menu' || urlSection === 'gamemode' || urlSection === 'customize';
+  let restoringSession = hasReturnSection;
+  let pendingAction = null;
   let session = null; // { uid, profile }
   let toastTimer = null;
   let selectedLevel = 0; // 0 = Tutorial, 1 = Level 1, 2 = Level 2, 3 = Level 3
@@ -88,11 +92,16 @@ export function startMenuController({ authService, settingsStore, audio }) {
     }
   }
 
-  function enterGamemodeSection() {
+  function enterGamemodeSection(silent = false) {
+    if (restoringSession && !session) {
+      pendingAction = 'gamemode';
+      showToast('Loading your profile...', true, 0);
+      return;
+    }
     const p = session?.profile;
     selectedLevel = getMaxUnlockedLevel(p);
     syncGamemodeUI();
-    showSection('sec-gamemode');
+    showSection('sec-gamemode', silent);
   }
 
   const customizeUI = createCustomizeUI({
@@ -111,9 +120,14 @@ export function startMenuController({ authService, settingsStore, audio }) {
     audio,
   });
 
-  function enterCustomizeSection() {
+  function enterCustomizeSection(silent = false) {
+    if (restoringSession && !session) {
+      pendingAction = 'customize';
+      showToast('Loading your profile...', true, 0);
+      return;
+    }
     customizeUI.open('decor');
-    showSection('sec-customize');
+    showSection('sec-customize', silent);
   }
 
   // Section 1 -> Section 2 or 3
@@ -272,12 +286,19 @@ export function startMenuController({ authService, settingsStore, audio }) {
   };
 
   // Restore session when returning from game.html while already logged in
-  const urlSection = new URLSearchParams(location.search).get('section');
   authService.onSessionRestored((restored) => {
-    if (session || !restored) return;
+    restoringSession = false;
+    if (session) return;
+    if (!restored) {
+      pendingAction = null;
+      if (hasReturnSection) showSection('sec-startup', true);
+      return;
+    }
     session = restored;
-    if (urlSection === 'gamemode') enterGamemodeSection();
-    else if (urlSection === 'customize') enterCustomizeSection();
-    else if (urlSection === 'menu') showSection('sec-mainmenu');
+    const target = pendingAction || urlSection;
+    pendingAction = null;
+    if (target === 'gamemode') enterGamemodeSection(true);
+    else if (target === 'customize') enterCustomizeSection(true);
+    else if (target === 'menu') showSection('sec-mainmenu', true);
   });
 }

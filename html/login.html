@@ -164,6 +164,25 @@
     <div id="status-toast" hidden></div>
   </div>
 
+  <!-- Avoid flashing Start-Up (Log-In / Sign-Up) when returning directly to Main Menu, Gamemode, or Customize -->
+  <script>
+    (function () {
+      var sec = new URLSearchParams(location.search).get('section');
+      if (sec === 'menu' || sec === 'gamemode' || sec === 'customize') {
+        var startup = document.getElementById('sec-startup');
+        if (startup) startup.hidden = true;
+        if (sec === 'menu') {
+          var main = document.getElementById('sec-mainmenu');
+          if (main) main.hidden = false;
+        } else if (sec === 'gamemode') {
+          document.body.classList.add('bg-gamemode');
+        } else if (sec === 'customize') {
+          document.body.classList.add('bg-customize');
+        }
+      }
+    })();
+  </script>
+
   <!-- Mobile Portrait Rotate-to-Landscape Prompt -->
   <div id="rotate-overlay" role="dialog" aria-modal="true" aria-label="Rotate device to landscape" hidden>
     <div class="rotate-card">
@@ -177,6 +196,6 @@
     </div>
   </div>
 
-  <script type="module" src="../js/composition/menu-app.js?v=16"></script>
+  <script type="module" src="../js/composition/menu-app.js?v=17"></script>
 </body>
 </html>
