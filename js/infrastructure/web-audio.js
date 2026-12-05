@@ -2,8 +2,8 @@
 let ctx = null;
 let S = { musicVolume: 0.8, sfxVolume: 0.8 };
 
-// Looping BGM state (cozy relative gain so BGM never drowns out SFX)
-const BGM_GAIN = 0.45;
+// Looping BGM state (full slider range so 100% music plays at full mastered volume)
+const BGM_GAIN = 1.0;
 const SFX_GAIN = 0.85;
 let bgmEl = null;
 let bgmSrc = null;
