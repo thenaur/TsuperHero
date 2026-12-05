@@ -2,13 +2,17 @@
 let ctx = null;
 let S = { musicVolume: 0.8, sfxVolume: 0.8 };
 
-// Looping BGM state (full slider range so 100% music plays at full mastered volume)
-const BGM_GAIN = 1.0;
-const SFX_GAIN = 0.85;
+// Looping BGM state (Web Audio GainNode + soft limiter boosts above 1.0 for weak speakers)
+const BGM_GAIN = 1.65;
+const SFX_GAIN = 1.15;
 let bgmEl = null;
 let bgmSrc = null;
 let bgmPausedByCaller = false;
 let gestureHooked = false;
+let bgmSourceNode = null;
+let bgmGainNode = null;
+let bgmLimiterNode = null;
+let bgmBoostedEl = null;
 
 // Preloaded SFX maps (Web Audio decoded buffers for zero-latency overlap + HTML5 Audio fallback)
 const sfxSrcMap = new Map();
@@ -60,19 +64,74 @@ function onUserGesture() {
   unlock();
 }
 
+function applyBgmVolume() {
+  if (!bgmEl) return 0;
+  const vol = targetBgmVolume();
+  if (bgmGainNode && bgmBoostedEl === bgmEl) {
+    bgmEl.volume = 1;
+    bgmGainNode.gain.value = vol;
+  } else {
+    bgmEl.volume = Math.max(0, Math.min(1, vol));
+  }
+  return vol;
+}
+
+function canBoostBgm() {
+  if (typeof window === 'undefined') return false;
+  if (typeof location !== 'undefined' && location.protocol === 'file:') return false;
+  return !!(window.AudioContext || window.webkitAudioContext);
+}
+
+function attachBgmBoost(el) {
+  if (!el || el !== bgmEl || bgmBoostedEl === el) return;
+  if (!ctx || ctx.state !== 'running') return;
+  if (!canBoostBgm()) return;
+  if (typeof ctx.createMediaElementSource !== 'function') return;
+  try {
+    const source = ctx.createMediaElementSource(el);
+    const gain = ctx.createGain();
+    gain.gain.value = targetBgmVolume();
+    if (!bgmLimiterNode && typeof ctx.createDynamicsCompressor === 'function') {
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -6;
+      comp.knee.value = 12;
+      comp.ratio.value = 8;
+      comp.attack.value = 0.003;
+      comp.release.value = 0.15;
+      comp.connect(ctx.destination);
+      bgmLimiterNode = comp;
+    }
+    source.connect(gain);
+    gain.connect(bgmLimiterNode || ctx.destination);
+    bgmSourceNode = source;
+    bgmGainNode = gain;
+    bgmBoostedEl = el;
+    el.volume = 1;
+    if (!el.paused) unhookGestureRetry();
+  } catch {
+    // Fall back gracefully to native HTML5 Audio volume
+    bgmSourceNode = null;
+    bgmGainNode = null;
+    bgmBoostedEl = null;
+  }
+}
+
 function tryPlayBgm() {
   if (!bgmEl || !bgmSrc || bgmPausedByCaller) return;
-  bgmEl.volume = targetBgmVolume();
-  if (bgmEl.volume <= 0) return;
+  if (ctx && ctx.state === 'running') attachBgmBoost(bgmEl);
+  const vol = applyBgmVolume();
+  if (vol <= 0) return;
   if (!bgmEl.paused) {
-    unhookGestureRetry();
+    if (!canBoostBgm() || bgmBoostedEl === bgmEl) unhookGestureRetry();
+    else hookGestureRetry();
     return;
   }
   try {
     const p = bgmEl.play();
     if (p && typeof p.then === 'function') {
       p.then(() => {
-        unhookGestureRetry();
+        if (!canBoostBgm() || bgmBoostedEl === bgmEl) unhookGestureRetry();
+        else hookGestureRetry();
       }).catch(() => {
         // Browser autoplay policy blocked playback until first click/tap/keypress
         hookGestureRetry();
@@ -86,8 +145,7 @@ function tryPlayBgm() {
 export function setSettings(settings) {
   S = settings || S;
   if (bgmEl) {
-    const vol = targetBgmVolume();
-    bgmEl.volume = vol;
+    const vol = applyBgmVolume();
     if (vol <= 0) {
       try { bgmEl.pause(); } catch { /* ignore */ }
     } else if (!bgmPausedByCaller && bgmSrc && bgmEl.paused) {
@@ -129,7 +187,16 @@ export function registerSfx(map = {}) {
 export function unlock() {
   try {
     if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-    if (ctx.state === 'suspended') ctx.resume();
+    if (ctx.state === 'suspended') {
+      const p = ctx.resume();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          if (bgmEl) attachBgmBoost(bgmEl);
+        }).catch(() => {});
+      }
+    } else if (bgmEl) {
+      attachBgmBoost(bgmEl);
+    }
     for (const [name, src] of sfxSrcMap.entries()) {
       decodeSfxBuffer(name, src);
     }
@@ -151,7 +218,7 @@ export function playBgm(src) {
     el.loop = true;
     el.preload = 'auto';
     el.autoplay = true;
-    el.volume = targetBgmVolume();
+    el.volume = Math.max(0, Math.min(1, targetBgmVolume()));
     el.addEventListener('canplay', () => {
       if (bgmEl === el && el.paused && !bgmPausedByCaller) tryPlayBgm();
     }, { once: true });
@@ -178,6 +245,11 @@ export function stopBgm() {
   bgmPausedByCaller = false;
   bgmSrc = null;
   unhookGestureRetry();
+  try { bgmSourceNode?.disconnect(); } catch { /* ignore */ }
+  try { bgmGainNode?.disconnect(); } catch { /* ignore */ }
+  bgmSourceNode = null;
+  bgmGainNode = null;
+  bgmBoostedEl = null;
   if (bgmEl) {
     try {
       bgmEl.pause();
@@ -240,7 +312,7 @@ export function sfx(name) {
     try {
       const base = sfxElements.get(name);
       const el = base ? base.cloneNode() : new Audio(src);
-      el.volume = vol;
+      el.volume = Math.max(0, Math.min(1, vol));
       const p = el.play();
       if (p && typeof p.catch === 'function') p.catch(() => {});
       return;
