@@ -1,6 +1,7 @@
 // Composition Root (Outermost Ring): Bootstraps html/game.html.
 // Wires concrete Infrastructure adapters into Application services and Presentation views.
 import { STAGES, LEVEL_ORDER, getStage } from '../domain/data.js?v=31';
+import { isUnlocked } from '../domain/progress-rules.js?v=31';
 import { Emitter } from '../application/emitter.js?v=1';
 import { createProgressService } from '../application/progress-service.js?v=3';
 import { createFirebaseSessionGateway } from '../infrastructure/firebase-session-gateway.js?v=2';
@@ -72,6 +73,14 @@ const syncRotate = setupRotateOverlay({
 bindViewportResize(syncRotate);
 setupFullscreenButton();
 
+function canAccessStage(profile, stageId) {
+  if (!profile) return false;
+  if (stageId === 'level1' && !profile.tutorialDone && !(profile.levelsCompleted > 0)) {
+    return false;
+  }
+  return isUnlocked(profile, stageId);
+}
+
 function startStage(stageId) {
   cancelResumeCountdown();
   setPauseShield(false);
@@ -87,7 +96,14 @@ function startStage(stageId) {
   try {
     stage = getStage(stageId);
   } catch {
-    stage = STAGES.tutorial;
+    location.replace('./login.html?section=gamemode');
+    return;
+  }
+
+  const profile = progressService.getProfile();
+  if (!canAccessStage(profile, stage.id)) {
+    location.replace('./login.html?section=gamemode');
+    return;
   }
   const bus = new Emitter();
 
@@ -293,7 +309,7 @@ sfxSlider.onchange = () => {
   if (settings.sfxVolume > 0) audio.sfx('tap');
 };
 
-// Boot: load profile (or guest mode) and launch requested stage
+// Boot: verify authenticated session and launch only an unlocked stage
 const initialUrlStage = new URLSearchParams(location.search).get('stage');
 if (initialUrlStage && initialUrlStage.startsWith('endless')) {
   const curtain = $('fade-curtain');
@@ -304,9 +320,11 @@ if (initialUrlStage && initialUrlStage.startsWith('endless')) {
   const urlStage = initialUrlStage;
   await progressService.init();
   const st = progressService.getState();
-  $('account-badge').textContent = st.uid
-    ? `Player: ${st.profile.nickname}`
-    : 'Guest Mode (progress not saved online)';
+  if (!st.uid) {
+    location.replace('./login.html');
+    return;
+  }
+  $('account-badge').textContent = `Player: ${st.profile.nickname}`;
 
   if (urlStage) {
     startStage(urlStage);
